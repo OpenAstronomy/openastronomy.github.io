@@ -30,6 +30,7 @@ But those haven't been all! We've also had [Zé] (between 2019-2021), [Erik] (20
 [fergus]: https://www.cosroe.com/
 [punyaslok]: https://github.com/Punyaslok
 [om]: https://om-port.netlify.app/
+[nabobalis]: https://github.com/nabobalis
 [brigitta]: https://bsipocz.github.io/
 [stingray]: http://stingray.science/
 [realtrans]: https://reltrans.github.io/reltrans_website/Home.html
