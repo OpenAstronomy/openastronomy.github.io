@@ -14,36 +14,7 @@ This guide is for anyone who wants to make a first contribution to open source, 
 
 ## Your first contribution in four steps
 
-<div class="row-fluid">
-  <div class="span3">
-    <div class="well">
-      <h4>1. Choose a project</h4>
-      <p>Browse the <a href="/members/">OpenAstronomy members</a>, pick a project that interests you, and find its repository and community links.</p>
-      <p><a href="/newcomers/choose-a-project/">Choose a project</a></p>
-    </div>
-  </div>
-  <div class="span3">
-    <div class="well">
-      <h4>2. Set up</h4>
-      <p>Create an account on the project's hosting platform (usually GitHub), install the project, read its README and contribution guidance, and run its tests or examples.</p>
-      <p><a href="/newcomers/set-up/">Set up a project</a></p>
-    </div>
-  </div>
-  <div class="span3">
-    <div class="well">
-      <h4>3. Solve a task</h4>
-      <p>Find a small issue, a documentation gap, or a test to improve. Ask for guidance before you start.</p>
-      <p><a href="/newcomers/solve-a-task/">Find a task</a></p>
-    </div>
-  </div>
-  <div class="span3">
-    <div class="well">
-      <h4>4. Submit</h4>
-      <p>Submit a pull request or patch using the project's workflow, explain your change, and work through review feedback with the maintainers.</p>
-      <p><a href="/newcomers/submit-a-contribution/">Submit a contribution</a></p>
-    </div>
-  </div>
-</div>
+{% include newcomer-steps.html variant="cards" %}
 
 ## What do you need to get started?
 

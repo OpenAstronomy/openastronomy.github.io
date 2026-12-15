@@ -5,6 +5,8 @@ permalink: /newcomers/set-up/
 nav_exclude: true
 ---
 
+{% include newcomer-steps.html current="setup" %}
+
 ## Prepare your tools
 
 Before you work on an issue, make sure you have the basics ready:

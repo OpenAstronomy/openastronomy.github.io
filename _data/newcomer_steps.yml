@@ -1,0 +1,23 @@
+- id: choose
+  number: 1
+  title: Choose a project
+  url: /newcomers/choose-a-project/
+  description: Browse the OpenAstronomy members, pick a project that interests you, and find its repository and community links.
+
+- id: setup
+  number: 2
+  title: Set up
+  url: /newcomers/set-up/
+  description: Create an account on the project's hosting platform (usually GitHub), install the project, read its README and contribution guidance, and run its tests or examples.
+
+- id: solve
+  number: 3
+  title: Solve a task
+  url: /newcomers/solve-a-task/
+  description: Find a small issue, a documentation gap, or a test to improve. Ask for guidance before you start.
+
+- id: submit
+  number: 4
+  title: Submit
+  url: /newcomers/submit-a-contribution/
+  description: Submit a pull request or patch using the project's workflow, explain your change, and work through review feedback with the maintainers.

@@ -5,6 +5,8 @@ permalink: /newcomers/choose-a-project/
 nav_exclude: true
 ---
 
+{% include newcomer-steps.html current="choose" %}
+
 ## Find a project that interests you
 
 OpenAstronomy is an umbrella organisation, so member projects have their own repositories, communities, and contribution processes. Start on the [members page](/members/) and look at the project descriptions, repositories, mailing lists, and chat channels.

@@ -5,6 +5,8 @@ permalink: /newcomers/solve-a-task/
 nav_exclude: true
 ---
 
+{% include newcomer-steps.html current="solve" %}
+
 ## Find a good first issue
 
 Look through the project's issue tracker for tasks that match your current experience:

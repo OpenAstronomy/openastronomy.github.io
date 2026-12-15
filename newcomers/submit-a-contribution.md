@@ -5,6 +5,8 @@ permalink: /newcomers/submit-a-contribution/
 nav_exclude: true
 ---
 
+{% include newcomer-steps.html current="submit" %}
+
 ## Create a branch and commit
 
 Work on a new branch in your fork rather than directly on the default branch, which is often `main`, `master`, or `develop`:
