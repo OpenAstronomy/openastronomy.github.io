@@ -8,4 +8,5 @@ admins = {2017: ["dpshelio", "Cadair", "taldcroft", "eteq"],
           2024: ["dpshelio", "bsipocz", "mirca"],
           2025: ["dpshelio", "bsipocz", "mirca", "nabobalis"],
           2026: ["dpshelio", "bsipocz", "mirca", "nabobalis"],
+          2027: ["fjebaker", "Punyaslok", "Omiii-215"],
          };
