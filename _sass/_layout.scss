@@ -34,10 +34,11 @@
     .page-link {
         color: $text-color;
         line-height: $base-line-height;
+        font-size: 14px;
 
         // Gaps between nav items, but not on the first one
         &:not(:first-child) {
-            margin-left: 20px;
+            margin-left: 16px;
         }
     }
 
@@ -340,4 +341,155 @@
   max-height: 45%;
   border-radius: 0;
   will-change: bottom, opacity;
+}
+
+$newcomer-accent: #2769c7;
+
+.newcomer-steps {
+    margin: 0;
+    padding: 0;
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+        gap: 20px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+}
+
+.newcomer-steps--cards {
+    margin: 0 0 10px;
+}
+
+.newcomer-step-card {
+    display: flex;
+    margin: 0;
+}
+
+.newcomer-step-card__link {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background-color: #f5f5f5;
+    border: 1px solid #e3e3e3;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+    color: $text-color;
+    text-decoration: none;
+
+    &:visited,
+    &:hover,
+    &:focus {
+        color: $text-color;
+        text-decoration: none;
+    }
+
+    &:hover {
+        border-color: $newcomer-accent;
+    }
+
+    &:hover .newcomer-step-card__title {
+        text-decoration: underline;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $newcomer-accent;
+        outline-offset: 3px;
+    }
+}
+
+.post-content .newcomer-step-card__title {
+    margin: 0 0 10px;
+    color: #1f5fae;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.newcomer-step-card__description {
+    margin: 0;
+    color: #333333;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.newcomer-steps--track {
+    margin: 0 0 8px;
+
+    .newcomer-steps__list {
+        gap: 10px;
+    }
+}
+
+.newcomer-steps__item {
+    display: flex;
+    margin: 0;
+}
+
+.newcomer-steps__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    background-color: #f5f5f5;
+    border: 1px solid #e3e3e3;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+    color: #1f5fae;
+    font-size: 14px;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+
+    &:visited,
+    &:hover,
+    &:focus {
+        color: #1f5fae;
+        text-decoration: none;
+    }
+
+    &:hover {
+        border-color: $newcomer-accent;
+        text-decoration: underline;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $newcomer-accent;
+        outline-offset: 3px;
+    }
+
+    &--current,
+    &--current:visited,
+    &--current:hover {
+        border-color: $newcomer-accent;
+        background-color: #ffffff;
+        color: $text-color;
+        font-weight: 700;
+        text-decoration: none;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .newcomer-steps--cards .newcomer-steps__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 720px) {
+    .newcomer-steps--track .newcomer-steps__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: $on-palm) {
+    .newcomer-steps--cards .newcomer-steps__list {
+        grid-template-columns: 1fr;
+    }
 }
