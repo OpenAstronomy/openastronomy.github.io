@@ -126,8 +126,10 @@
   return function (value) {
       if (!value) return '';
       var all =  {{ site.data.members | jsonify }};
-      if (value in all) {
-          var data = all[value];
+      // Projects don't always match the case of the keys in members.yaml (e.g. juliaAstro).
+      var member = value.toLowerCase();
+      if (member in all) {
+          var data = all[member];
           if ('chat' in data){
               if ('matrix' in data.chat) {
                   return data.chat['matrix'];
@@ -139,7 +141,7 @@
           };
           if ('mailinglist' in data){
               if ('devs' in data.mailinglist) {
-                  return data.mailintlist['devs'];
+                  return data.mailinglist['devs'];
               } else if ('users' in data.mailinglist) {
                   return data.mailinglist['users'];
               };
