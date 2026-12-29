@@ -13,8 +13,8 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}" />
     <meta property="og:description" content="{{ site.description }}" />
-    <meta property="og:url" content="https://openastronomy.org/" />
-    <meta property="og:site_name" content="OpenAstronmy" />
+    <meta property="og:url" content="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}" />
+    <meta property="og:site_name" content="OpenAstronomy" />
     <!-- OGP ends here -->
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
 
