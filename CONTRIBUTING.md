@@ -6,7 +6,8 @@ See [Code](#code) for development and testing.
 ## Adding GSoC content
 
 1. Copy `src/content/projects/_template.md` to `src/content/projects/<year>/<suborg>/<idea>.md`.
-   Pick a unique filename such as `analysis-tool.md`. Spaces and hyphens can produce the same URL.
+   Each idea needs its own URL. In the same folder, `analysis tool.md` and `analysis-tool.md` collide even if their contents are identical.
+   You can reuse an idea in a different season.
 2. Fill in `name`, `desc`, `difficulty`, `mentors` and `collaborating_projects`.
    List [at least two mentors](src/content/pages/gsoc/suborg_guidelines.md) for new ideas. The build accepts one for archived ideas.
    Omit unused optional lists or leave them empty. Blank list items fail validation.

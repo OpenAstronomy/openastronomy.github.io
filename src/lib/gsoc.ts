@@ -24,6 +24,22 @@ type ProjectEntry = Pick<
   "id" | "filePath" | "data"
 >;
 
+/** Astro can silently combine files with the same URL and identical contents. */
+export function assertAllProjectsLoaded(
+  files: string[],
+  entries: Pick<ProjectEntry, "filePath">[],
+) {
+  // Astro can cache the old filename when a rename leaves the URL unchanged.
+  if (files.length === entries.length) return;
+
+  const loaded = new Set(entries.map(({ filePath }) => `/${filePath}`));
+  const missing = files.filter((file) => !loaded.has(file));
+  throw new Error(
+    `Found ${files.length} project files but Astro loaded ${entries.length}. ` +
+      `Check for filenames that produce the same URL. Rename or remove the duplicate.\n${missing.join("\n")}`,
+  );
+}
+
 export const buildProjectMeta = ({ id, filePath, data }: ProjectEntry) => {
   const path = filePath ?? `src/content/projects/${id}.md`;
   // Astro drops a trailing /index from the ID, which can hide an extra folder.

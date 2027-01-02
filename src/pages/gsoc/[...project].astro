@@ -2,12 +2,20 @@
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectBody from "../../components/gsoc/ProjectBody.astro";
-import { buildProjectMeta } from "../../lib/gsoc.ts";
+import { assertAllProjectsLoaded, buildProjectMeta } from "../../lib/gsoc.ts";
 
 // One page per project idea in src/content/projects/, at
 // /gsoc/<year>/<suborg>/<file>/.
 export async function getStaticPaths() {
   const entries = await getCollection("projects");
+  // Vite requires literal patterns here. Match the projects loader in content.config.ts.
+  const files = Object.keys(
+    import.meta.glob([
+      "/src/content/projects/**/*.md",
+      "!/src/content/projects/**/_*.md",
+    ]),
+  );
+  assertAllProjectsLoaded(files, entries);
   return entries.map((entry) => ({
     params: { project: entry.id },
     props: { entry },

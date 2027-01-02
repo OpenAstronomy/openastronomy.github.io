@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import overview from "../../content/pages/gsoc/index.md?raw";
 import {
   admins,
+  assertAllProjectsLoaded,
   formatMemberLink,
   getProjectCardRows,
   getProjectDetailRows,
@@ -84,6 +85,23 @@ describe("formatMemberLink", () => {
     const result = formatMemberLink("Unknown-Org");
     expect(result.label).toBe("Unknown-Org");
     expect(result.href).toBeNull();
+  });
+});
+
+describe("assertAllProjectsLoaded", () => {
+  const idea = "src/content/projects/2027/sunpy/analysis-tool.md";
+  const copy = "src/content/projects/2027/sunpy/analysis tool.md";
+
+  it("names a proposal that Astro silently combined with another", () => {
+    expect(() =>
+      assertAllProjectsLoaded([`/${idea}`, `/${copy}`], [{ filePath: idea }]),
+    ).toThrow(copy);
+  });
+
+  it("allows a rename when Astro caches the previous filename", () => {
+    expect(() =>
+      assertAllProjectsLoaded([`/${copy}`], [{ filePath: idea }]),
+    ).not.toThrow();
   });
 });
 
