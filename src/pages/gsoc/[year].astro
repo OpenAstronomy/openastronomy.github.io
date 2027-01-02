@@ -58,7 +58,11 @@ const mentors = Array.from(new Set(projects.flatMap((p) => p.mentors))).sort(
   <PeopleSection
     id="mentors"
     heading={`Mentors for ${year}`}
-    intro={`We are the mentors for OpenAstronomy in GSoC ${year}.`}
+    intro={
+      mentors.length
+        ? `We are the mentors for OpenAstronomy in GSoC ${year}.`
+        : "No mentors listed yet."
+    }
     handles={mentors}
   />
   <PeopleSection
