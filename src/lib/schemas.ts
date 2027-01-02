@@ -54,6 +54,11 @@ export const projectSchema = z.strictObject({
   issues: z.array(z.httpUrl()).nullish(),
 });
 
+const mastodonHandle = text.refine((value) => {
+  const host = /^@[\w.-]+@(.+)$/.exec(value)?.[1];
+  return host !== undefined && z.regexes.domain.test(host);
+}, "Use @user@host, for example @demo@mastodon.social");
+
 const memberSchema = z.strictObject({
   name: text,
   url: z.httpUrl(),
@@ -74,18 +79,29 @@ const memberSchema = z.strictObject({
   chats: z.record(text, z.httpUrl()).optional(),
   socials: z
     .strictObject({
-      x: text.optional(),
-      mastodon: text.regex(/^@[^@\s]+@[^@\s]+$/, "Use @user@host").optional(),
+      x: text.regex(/^[a-z0-9_]+$/i, "Use an X handle without @").optional(),
+      mastodon: mastodonHandle.optional(),
     })
     .optional(),
 });
 
-// Project references are looked up in lowercase. Reject ambiguous keys at source.
-export const membersSchema = z.record(
-  z.string().lowercase().regex(/^\S+$/),
-  memberSchema,
-  { error: "Use a lowercase member key without spaces" },
-);
+// Keys are also link targets on /members/. The layout and heading use these IDs.
+const reservedIds = ["main", "site-nav-links", "who-is-part-of-openastronomy"];
+const memberKey = z
+  .string()
+  .regex(
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+    "Use lowercase letters, digits and single hyphens in a member key",
+  )
+  .refine(
+    (key) => !reservedIds.includes(key),
+    "This member key is already an ID on /members/",
+  );
+
+export const membersSchema = z.record(memberKey, memberSchema, {
+  error: (issue) =>
+    issue.code === "invalid_key" ? issue.issues[0].message : undefined,
+});
 
 // Astro reports the source file for Markdown errors, but not for imported JSON.
 export function parseDataFile<T>(

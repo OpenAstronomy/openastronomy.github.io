@@ -6,18 +6,13 @@
  */
 import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
-import {
-  buildMemberLinks,
-  slugify,
-  type MemberDetails,
-} from "../lib/members.ts";
+import { buildMemberLinks, type MemberDetails } from "../lib/members.ts";
 import { memberLogoMap } from "../lib/member-logos.ts";
 
-type Props = { details: MemberDetails; eager?: boolean };
-const { details, eager = false } = Astro.props;
+type Props = { id: string; details: MemberDetails; eager?: boolean };
+const { id, details, eager = false } = Astro.props;
 
 const links = buildMemberLinks(details);
-const anchorId = slugify(details.name);
 
 const logo = memberLogoMap[details.logo];
 if (!logo) throw new Error(`Missing member logo asset: ${details.logo}`);
@@ -42,7 +37,7 @@ if (!logo) throw new Error(`Missing member logo asset: ${details.logo}`);
       fetchpriority={eager ? "high" : "auto"}
     />
   </a>
-  <div id={anchorId} class="member-body">
+  <div id={id} class="member-body">
     <a href={details.url} target="_blank" rel="noopener noreferrer">
       {details.name}
     </a>{" "}

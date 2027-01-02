@@ -110,7 +110,7 @@ it("links mixed-case member keys and keeps external collaborators as text", () =
   expect(project.collaborators).toEqual([
     {
       label: "Astronomy Data Commons",
-      href: "/members/#astronomy-data-commons",
+      href: "/members/#astronomy-commons",
     },
     { label: "External-Org", href: null },
   ]);

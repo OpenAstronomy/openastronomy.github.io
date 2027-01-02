@@ -4,9 +4,12 @@ import { membersSchema, parseDataFile } from "../schemas.ts";
 
 const base = { name: "Demo", url: "https://demo.org", logo: "demo.png" };
 
-it("requires lowercase keys so project references resolve", () => {
-  expect(() => membersSchema.parse({ NovaLab: base })).toThrow(/lowercase/);
-});
+it.each(["NovaLab", "nova#lab", "main", "site-nav-links"])(
+  "rejects the invalid or reserved member anchor %s",
+  (key) => {
+    expect(() => membersSchema.parse({ [key]: base })).toThrow(/member key/i);
+  },
+);
 
 it("reports misspelled fields instead of dropping contact links", () => {
   const demo = { ...base, cahts: { users: "https://example.org" } };
@@ -21,7 +24,9 @@ it.each([
   { repositories: { savannah: "demo/demo" } },
   { chats: { matrix: "not a URL" } },
   { mailinglists: { devs: "devs@example.org" } },
+  { socials: { x: "https://x.com/demo" } },
   { socials: { mastodon: "demo" } },
+  { socials: { mastodon: "@demo@https://example.org" } },
 ])("rejects invalid member data %o", (fields) => {
   const data = { demo: { ...base, ...fields } };
   expect(membersSchema.safeParse(data).success).toBe(false);

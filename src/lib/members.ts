@@ -4,14 +4,6 @@ import { membersSchema, parseDataFile } from "./schemas.ts";
 export const members = parseDataFile("members.json", membersSchema, rawMembers);
 export type MemberDetails = (typeof members)[string];
 
-/** Lowercase kebab-case slug, used for member anchors on /members/. */
-export const slugify = (value: string): string =>
-  value
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-
 export type MemberLink = {
   href: string;
   label: string;
@@ -40,13 +32,11 @@ export const buildMemberLinks = (details: MemberDetails): MemberLink[] => {
   }
   if (mastodon) {
     const [, user, host] = mastodon.split("@");
-    if (user && host) {
-      links.push({
-        href: `https://${host}/@${user}`,
-        label: mastodon,
-        iconName: "mastodon",
-      });
-    }
+    links.push({
+      href: `https://${host}/@${user}`,
+      label: mastodon,
+      iconName: "mastodon",
+    });
   }
   return links;
 };

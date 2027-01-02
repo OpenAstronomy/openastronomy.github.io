@@ -1,6 +1,6 @@
 import type { CollectionEntry } from "astro:content";
 import rawAdmins from "../data/gsoc-admins.json";
-import { members, slugify } from "./members.ts";
+import { members } from "./members.ts";
 import { adminsSchema, parseDataFile } from "./schemas.ts";
 
 export const admins = parseDataFile(
@@ -14,7 +14,7 @@ export const formatMemberLink = (key: string) => {
   const memberKey = key.toLowerCase();
   if (!Object.hasOwn(members, memberKey)) return { label: key, href: null };
   const { name } = members[memberKey];
-  return { label: name, href: `/members/#${slugify(name)}` };
+  return { label: name, href: `/members/#${memberKey}` };
 };
 
 export type CollaboratorLink = ReturnType<typeof formatMemberLink>;
