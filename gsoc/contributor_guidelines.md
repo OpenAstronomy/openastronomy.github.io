@@ -51,10 +51,10 @@ get involved!
 
 3. **Set yourself up as a developer.**
 Create an account on [GitHub](http://github.com) or the forge the organisation is using.
-Don't know how to use [git](http://www.git-scm.com/) or [Mercurial](http://mercurial.selenic.com/)?
-Don't worry, there are lots of git [tutorials](http://try.github.com) [online](http://gitimmersion.com/)
-and many [Mercurial](https://www.mercurial-scm.org/wiki/Tutorial) [ones](http://hgbook.red-bean.com/read/)
-[as well](http://mercurial.selenic.com/) that will help you to get quite confident with it in a short time.
+Don't know how to use [git](http://www.git-scm.com/) or [Mercurial](https://www.mercurial-scm.org/)?
+Don't worry, there are lots of git [tutorials](https://docs.github.com/en/get-started/using-github/hello-world) [online](http://gitimmersion.com/)
+and many [Mercurial](https://www.mercurial-scm.org/wiki/Tutorial) [ones](https://book.mercurial-scm.org/read/)
+[as well](https://www.mercurial-scm.org/guide) that will help you to get quite confident with it in a short time.
 Also both the [Astropy](https://docs.astropy.org/en/stable/index_dev.html)
 and [yt](http://yt-project.org/docs/dev/developing/developing.html)
 developer guides are great reads no matter what project you are thinking of working on.
@@ -93,8 +93,7 @@ Much of the [Open Source ecosystem is suffering due to AI Slop][ai-slop-summary]
 [GSoC Contributor Guide]: https://google.github.io/gsocguides/student/
 [Astropy GSoC guidelines]: https://github.com/astropy/astropy/wiki/GSoC-Guidelines
 [latest pictures of the million degree Sun]: http://docs.sunpy.org/en/stable/generated/gallery/plotting/aia_example.html
-[volume render a simulation of the galaxy]: http://yt-project.org/docs/dev/quickstart/volume_rendering.html
-[plan some astronomical observations]: http://www.astropy.org/astropy-tutorials/Coordinates.html
+[volume render a simulation of the galaxy]: https://yt-project.org/doc/visualizing/volume_rendering.html
 [gsoc-proposal-template]: https://github.com/OpenAstronomy/gsoc-proposals/blob/main/template.md
-[plan some astronomical observations]: https://learn.astropy.org/tutorials/1-Coordinates-Intro.html
+[plan some astronomical observations]: https://learn.astropy.org/tutorials/1_Coordinates-Intro.html
 [ai-slop-summary]: https://redmonk.com/kholterhoff/2026/02/03/ai-slopageddon-and-the-oss-maintainers/
