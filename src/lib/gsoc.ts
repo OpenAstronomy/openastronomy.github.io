@@ -1,59 +1,69 @@
-/**
- * Pure helpers for turning GSoC project frontmatter into render-ready data.
- *
- * No Astro-runtime imports here so the helpers stay unit-testable.
- */
 import type { CollectionEntry } from "astro:content";
+import rawAdmins from "../data/gsoc-admins.json";
 import { members, slugify } from "./members.ts";
+import { adminsSchema, parseDataFile } from "./schemas.ts";
 
-/** Link to a collaborating member project; `href` is null for non-members. */
-export type CollaboratorLink = {
-  label: string;
-  href: string | null;
-};
+export const admins = parseDataFile(
+  "gsoc-admins.json",
+  adminsSchema,
+  rawAdmins,
+);
 
-/** Metadata for a project's season-page card and its standalone page. */
-export type ProjectMeta = {
-  name: string;
-  year: string;
-  href: string;
-  desc: string;
-  difficulty: string;
-  requirements: string[];
-  mentors: string[];
-  initiatives: string[];
-  projectSize: string[];
-  tags: string[];
-  collaborators: CollaboratorLink[];
-  issues: string[];
-};
-
-export type ProjectMetadataRow = {
-  label: string;
-  values: string[];
-};
-
-/**
- * Resolves a `collaborating_projects` key (a members.json key) to a display
- * label + href into `/members/#<slug>`; other projects stay plain text.
- */
-export const formatMemberLink = (key: string): CollaboratorLink => {
-  // Project files sometimes use mixed case (e.g. juliaAstro).
+/** External collaborators keep their original spelling and have no member link. */
+export const formatMemberLink = (key: string) => {
   const memberKey = key.toLowerCase();
   if (!Object.hasOwn(members, memberKey)) return { label: key, href: null };
   const { name } = members[memberKey];
   return { label: name, href: `/members/#${slugify(name)}` };
 };
 
-const row = (label: string, values: string[]): ProjectMetadataRow => ({
-  label,
-  values,
-});
+export type CollaboratorLink = ReturnType<typeof formatMemberLink>;
+
+type ProjectEntry = Pick<
+  CollectionEntry<"projects">,
+  "id" | "filePath" | "data"
+>;
+
+export const buildProjectMeta = ({ id, filePath, data }: ProjectEntry) => {
+  const path = filePath ?? `src/content/projects/${id}.md`;
+  // Astro drops a trailing /index from the ID, which can hide an extra folder.
+  if (
+    !/^\d{4}\/[^/]+\/[^/]+$/.test(id) ||
+    path.toLowerCase().endsWith("/index.md")
+  ) {
+    throw new Error(
+      `${path}: expected src/content/projects/<year>/<suborg>/<idea>.md`,
+    );
+  }
+  const [year] = id.split("/");
+  if (!Object.hasOwn(admins, year)) {
+    throw new Error(
+      `${path}: add ${year} to src/data/gsoc-admins.json to create its season page`,
+    );
+  }
+
+  return {
+    name: data.name,
+    year,
+    href: `/gsoc/${id}/`,
+    desc: data.desc,
+    difficulty: data.difficulty,
+    requirements: data.requirements ?? [],
+    mentors: data.mentors,
+    initiatives: data.initiatives ?? [],
+    projectSize: data.project_size ?? [],
+    tags: data.tags ?? [],
+    collaborators: data.collaborating_projects.map(formatMemberLink),
+    issues: data.issues ?? [],
+  };
+};
+
+export type ProjectMeta = ReturnType<typeof buildProjectMeta>;
+
+const row = (label: string, values: string[]) => ({ label, values });
 
 /** The labelled rows on a project's own page; empty lists are left out. */
-export const getProjectDetailRows = (
-  project: ProjectMeta,
-): ProjectMetadataRow[] =>
+export const getProjectDetailRows = (project: ProjectMeta) =>
   [
     row("Difficulty", [project.difficulty]),
     row("Initiatives", project.initiatives),
@@ -62,32 +72,7 @@ export const getProjectDetailRows = (
   ].filter((item) => item.values.length > 0);
 
 /** The same rows for a season-page card, led by the mentors. */
-export const getProjectCardRows = (
-  project: ProjectMeta,
-): ProjectMetadataRow[] => [
+export const getProjectCardRows = (project: ProjectMeta) => [
   row("Mentors", project.mentors),
   ...getProjectDetailRows(project),
 ];
-
-/**
- * Render-ready metadata for one entry of the `projects` collection. The
- * entry id is the file's path under src/content/projects/
- * (`<year>/<suborg>/<file>`), which is also the page's path under /gsoc/.
- */
-export const buildProjectMeta = ({
-  id,
-  data,
-}: Pick<CollectionEntry<"projects">, "id" | "data">): ProjectMeta => ({
-  name: data.name,
-  year: id.split("/")[0],
-  href: `/gsoc/${id}/`,
-  desc: data.desc,
-  difficulty: data.difficulty,
-  requirements: data.requirements ?? [],
-  mentors: data.mentors,
-  initiatives: data.initiatives ?? [],
-  projectSize: data.project_size ?? [],
-  tags: data.tags ?? [],
-  collaborators: data.collaborating_projects.map(formatMemberLink),
-  issues: data.issues ?? [],
-});

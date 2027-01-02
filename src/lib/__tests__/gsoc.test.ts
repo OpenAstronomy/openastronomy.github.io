@@ -1,10 +1,32 @@
 import { describe, it, expect } from "vitest";
+import overview from "../../content/pages/gsoc/index.md?raw";
 import {
+  admins,
   formatMemberLink,
   getProjectCardRows,
   getProjectDetailRows,
   buildProjectMeta,
 } from "../gsoc.ts";
+import { adminsSchema, projectSchema } from "../schemas.ts";
+
+// The first two seasons have standalone Markdown pages without admin entries.
+it.each(["2015", "2016", ...Object.keys(admins)])(
+  "links the %s season from src/content/pages/gsoc/index.md",
+  (year) => {
+    const linked = [`./${year}/`, `/gsoc/${year}/`].some(
+      (url) =>
+        overview.includes(`](${url})`) || overview.includes(`href="${url}"`),
+    );
+    expect(linked, `Add a link to ./${year}/ in the GSoC overview`).toBe(true);
+  },
+);
+
+it.each([{ next: ["alice"] }, { 2027: [] }, { 2027: [" "] }])(
+  "rejects invalid season data %o",
+  (data) => {
+    expect(adminsSchema.safeParse(data).success).toBe(false);
+  },
+);
 
 type ProjectEntry = Parameters<typeof buildProjectMeta>[0];
 
@@ -19,6 +41,24 @@ const project = (data: Partial<ProjectEntry["data"]> = {}): ProjectEntry => ({
     collaborating_projects: ["sunpy"],
     ...data,
   },
+});
+
+describe("project frontmatter", () => {
+  it.each([
+    { name: " " },
+    { desc: "" },
+    { difficulty: " " },
+    { mentors: [""] },
+    { collaborating_projects: ["  "] },
+    { issues: ["not a URL"] },
+  ])("rejects %o", (fields) => {
+    expect(projectSchema.safeParse(project(fields).data).success).toBe(false);
+  });
+
+  it("keeps one-mentor archives and optional fields left empty", () => {
+    const data = project({ mentors: [" alice "], issues: null }).data;
+    expect(projectSchema.parse(data).mentors).toEqual(["alice"]);
+  });
 });
 
 describe("formatMemberLink", () => {
@@ -48,6 +88,26 @@ describe("formatMemberLink", () => {
 });
 
 describe("buildProjectMeta", () => {
+  it.each(["2027/idea", "2027/sunpy/nested/idea", "2027//idea"])(
+    "reports the misplaced project %s",
+    (id) => {
+      expect(() => buildProjectMeta({ ...project(), id })).toThrow(id);
+    },
+  );
+
+  it("requires an admin entry so the season page exists", () => {
+    expect(() =>
+      buildProjectMeta({ ...project(), id: "9999/sunpy/idea" }),
+    ).toThrow("gsoc-admins.json");
+  });
+
+  it("rejects an extra folder even when Astro omits index from the id", () => {
+    const filePath = "src/content/projects/2026/sunpy/radiospectra/index.md";
+    expect(() => buildProjectMeta({ ...project(), filePath })).toThrow(
+      filePath,
+    );
+  });
+
   it("takes the year and the page href from the entry id", () => {
     const meta = buildProjectMeta(project());
     expect(meta.year).toBe("2026");

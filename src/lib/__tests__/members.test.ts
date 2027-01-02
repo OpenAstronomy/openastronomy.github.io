@@ -1,7 +1,42 @@
 import { describe, it, expect } from "vitest";
 import { buildMemberLinks } from "../members.ts";
+import { membersSchema, parseDataFile } from "../schemas.ts";
 
 const base = { name: "Demo", url: "https://demo.org", logo: "demo.png" };
+
+describe("members.json", () => {
+  it("requires lowercase keys so project references resolve", () => {
+    expect(() => membersSchema.parse({ NovaLab: base })).toThrow(/lowercase/);
+  });
+
+  it("reports misspelled fields instead of dropping contact links", () => {
+    const demo = { ...base, cahts: { users: "https://example.org" } };
+    expect(() =>
+      parseDataFile("members.json", membersSchema, { demo }),
+    ).toThrow(/members\.json.*cahts.*demo/s);
+  });
+
+  it("accepts mailing lists with email addresses and web links", () => {
+    const mailinglists = {
+      devs: "mailto:devs@example.org",
+      users: "https://example.org/users",
+    };
+    const { demo } = membersSchema.parse({ demo: { ...base, mailinglists } });
+    expect(demo.mailinglists).toEqual(mailinglists);
+  });
+
+  it.each([
+    { name: " " },
+    { repositories: { github: "https://github.com/demo" } },
+    { repositories: { savannah: "demo/demo" } },
+    { chats: { matrix: "not a URL" } },
+    { mailinglists: { devs: "devs@example.org" } },
+    { socials: { mastodon: "demo" } },
+  ])("rejects invalid member data %o", (fields) => {
+    const data = { demo: { ...base, ...fields } };
+    expect(membersSchema.safeParse(data).success).toBe(false);
+  });
+});
 
 describe("buildMemberLinks", () => {
   it("returns an empty array when no link fields are set", () => {

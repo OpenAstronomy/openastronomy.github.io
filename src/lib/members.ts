@@ -1,39 +1,8 @@
-/**
- * Validates `members.json` at load time; member lookup, anchors and links.
- */
-import { z } from "astro/zod";
 import rawMembers from "../data/members.json";
+import { membersSchema, parseDataFile } from "./schemas.ts";
 
-const memberSchema = z.object({
-  name: z.string(),
-  url: z.url(),
-  logo: z.string(),
-  description: z.string().optional(),
-  // `github` takes "owner/repo"; any other host needs a full URL.
-  repositories: z
-    .record(z.string(), z.string())
-    .refine(
-      (repos) =>
-        Object.entries(repos).every(
-          ([host, value]) => host === "github" || URL.canParse(value),
-        ),
-      "non-GitHub repositories need a full https:// URL",
-    )
-    .optional(),
-  mailinglists: z.record(z.string(), z.string()).optional(),
-  chats: z.record(z.string(), z.string()).optional(),
-  // Only these social networks are rendered; others fail the build.
-  socials: z
-    .object({ x: z.string().optional(), mastodon: z.string().optional() })
-    .strict()
-    .optional(),
-});
-
-export type MemberDetails = z.infer<typeof memberSchema>;
-
-export const members: Record<string, MemberDetails> = z
-  .record(z.string(), memberSchema)
-  .parse(rawMembers);
+export const members = parseDataFile("members.json", membersSchema, rawMembers);
+export type MemberDetails = (typeof members)[string];
 
 /** Lowercase kebab-case slug, used for member anchors on /members/. */
 export const slugify = (value: string): string =>
@@ -49,21 +18,7 @@ export type MemberLink = {
   iconName: string;
 };
 
-const socialBuilder: Record<string, (h: string) => MemberLink | null> = {
-  x: (h) => ({ href: `https://x.com/${h}`, label: `@${h}`, iconName: "x" }),
-  mastodon: (h) => {
-    const [, user, host] = h.split("@");
-    return user && host
-      ? { href: `https://${host}/@${user}`, label: h, iconName: "mastodon" }
-      : null;
-  },
-};
-
-/**
- * Builds the icon links (repositories, mailing lists, chats, socials) shown
- * on a member card. `github` takes "owner/repo"; other repository hosts
- * (e.g. Savannah) take a full URL and get a generic code icon.
- */
+/** Build the icon links in the order shown on each member card. */
 export const buildMemberLinks = (details: MemberDetails): MemberLink[] => {
   const links: MemberLink[] = [];
   for (const [key, value] of Object.entries(details.repositories ?? {})) {
@@ -79,9 +34,19 @@ export const buildMemberLinks = (details: MemberDetails): MemberLink[] => {
   for (const [label, url] of Object.entries(details.chats ?? {})) {
     links.push({ href: url, label, iconName: "irc" });
   }
-  for (const [platform, handle] of Object.entries(details.socials ?? {})) {
-    const link = socialBuilder[platform]?.(handle);
-    if (link) links.push(link);
+  const { x, mastodon } = details.socials ?? {};
+  if (x) {
+    links.push({ href: `https://x.com/${x}`, label: `@${x}`, iconName: "x" });
+  }
+  if (mastodon) {
+    const [, user, host] = mastodon.split("@");
+    if (user && host) {
+      links.push({
+        href: `https://${host}/@${user}`,
+        label: mastodon,
+        iconName: "mastodon",
+      });
+    }
   }
   return links;
 };

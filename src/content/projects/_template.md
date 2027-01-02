@@ -14,10 +14,11 @@ difficulty: low
 issues:
   - https://github.com/org/org_repo/issues/4444
   - https://github.com/org/org_repo/issues/5555
-# First person in contact; mentors may change before project starts.
+# List at least two mentors, with the main contact first.
 # GitHub or GitLab handles
 mentors:
   - astrorobot
+  - stargazer
 # The programme under this project wish to run. At the moment only GSOC is available
 initiatives:
   - GSOC

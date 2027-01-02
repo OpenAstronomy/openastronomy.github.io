@@ -1,6 +1,63 @@
 # Contributing to openastronomy.github.io
 
-Most contributions are content (GSoC project ideas, posts and data files); see [Adding GSoC content](#adding-gsoc-content). The rest of this file is for code changes.
+Most changes are [GSoC ideas](#adding-gsoc-content), [member details](#adding-a-member) or [news posts](#adding-a-news-post).
+See [Code](#code) for development and testing.
+
+## Adding GSoC content
+
+1. Copy `src/content/projects/_template.md` to `src/content/projects/<year>/<suborg>/<idea>.md`.
+   Pick a unique filename such as `analysis-tool.md`. Spaces and hyphens can produce the same URL.
+2. Fill in `name`, `desc`, `difficulty`, `mentors` and `collaborating_projects`.
+   List [at least two mentors](src/content/pages/gsoc/suborg_guidelines.md) for new ideas. The build accepts one for archived ideas.
+   Omit unused optional lists or leave them empty. Blank list items fail validation.
+3. Use member keys from `src/data/members.json` for `collaborating_projects`. Capitalisation is ignored.
+   External collaborators appear as plain text.
+
+Astro generates the project page at `/gsoc/<year>/<suborg>/<idea>/`, its season card and the mentors list.
+
+### Starting a new season
+
+1. Add the year and admin handles to `src/data/gsoc-admins.json`. This creates `/gsoc/<year>/` even before there are any projects.
+2. Update the application status, current-year link and previous-editions list in `src/content/pages/gsoc/index.md`.
+   Run `npm test` to check that the overview links to every season.
+
+Once contributors are selected, follow the [Universe_OA instructions](https://github.com/OpenAstronomy/Universe_OA#updates-for-a-new-soc-season) to set up their blog feeds and posting dates in that repository.
+
+## Adding a member
+
+Put the logo in `src/assets/members/` and add an entry to `src/data/members.json`.
+Use a lowercase key without spaces. Only `name`, `url` and `logo` are required.
+
+```json
+{
+  "example": {
+    "name": "Example",
+    "url": "https://example.org/",
+    "logo": "example.png",
+    "repositories": { "github": "example/project" },
+    "mailinglists": { "users": "mailto:users@example.org" },
+    "chats": { "matrix": "https://example.org/chat/" }
+  }
+}
+```
+
+Use the plural keys `mailinglists` and `chats` even for a single link.
+GitHub accepts an owner or `owner/repo`. Other repository hosts need the full URL.
+The build rejects unknown fields. All content fields are defined in [the validation schemas](src/lib/schemas.ts).
+
+## Adding a news post
+
+Create `src/content/posts/YYYY-MM-DD-slug.md` with this frontmatter:
+
+```yaml
+---
+title: "My post title"
+date: 2026-09-27
+summary: "One sentence about the post."
+---
+```
+
+`title` and `date` are required. `summary` is optional but should always be set: it is the text shown for the post on `/news/` and the page's meta description. The post is published at `/news/<file name>/`, e.g. `/news/2026-06-01-gsoc-rules/`. It also appears in `/feed.xml`.
 
 ---
 
@@ -34,42 +91,6 @@ When changing the build command, update both CI configs. GitHub Actions reads th
 ### GitHub Actions jobs
 
 GitHub Actions (`.github/workflows/ci.yml`) runs on pull requests and pushes to `main`. One `build` job runs, in order: Prettier, ESLint (warnings are errors), markdownlint, `astro check`, unit tests, the production build, and a lychee check of internal links and anchors. It must pass before merging. On `main` in the upstream repository, a `deploy` job then publishes the build to GitHub Pages.
-
----
-
-## Adding GSoC content
-
-GSoC project ideas live in `src/content/projects/<year>/<suborg>/<file>.md` and are published at `/gsoc/<year>/<suborg>/<file>/`.
-
-To add a new project idea:
-
-1. Copy the template at `src/content/projects/_template.md` to `src/content/projects/<year>/<suborg>/<file>.md`.
-2. Fill in the frontmatter. The schema is defined and validated in `src/content.config.ts` — the build fails on malformed fields, and on a missing `name`, `desc`, `difficulty`, `mentors` or `collaborating_projects`.
-
-For a new season, also:
-
-1. Add the season admins to `src/data/gsoc-admins.json`. This also creates the season page at `/gsoc/<year>/`.
-2. Update the application status, current-year link and previous-editions list in `src/content/pages/gsoc/index.md`.
-
-Astro generates project cards, project pages and the mentors list from the project files.
-
-Once contributors are selected, follow the [Universe_OA instructions](https://github.com/OpenAstronomy/Universe_OA#updates-for-a-new-soc-season) to set up their blog feeds and posting dates in that repository.
-
----
-
-## Adding a news post
-
-Create `src/content/posts/YYYY-MM-DD-slug.md` with this frontmatter:
-
-```yaml
----
-title: "My post title"
-date: 2026-09-27
-summary: "One sentence about the post."
----
-```
-
-`title` and `date` are required. `summary` is optional but should always be set: it is the text shown for the post on `/news/` and the page's meta description. The post is published at `/news/<file name>/`, e.g. `/news/2026-06-01-gsoc-rules/`. It also appears in `/feed.xml`.
 
 ---
 
