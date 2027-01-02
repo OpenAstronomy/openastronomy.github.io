@@ -14,119 +14,37 @@ See `engines.node` in [package.json](package.json) for other supported versions.
 
 ## Local Development
 
-Install dependencies from the lockfile:
+Run `npm ci` from the repository root after cloning and whenever the lockfile changes.
+Start a local server with `npm run dev` to see edits as you make them.
 
-```shell
-npm ci
-```
-
-Run the dev server:
-
-```shell
-npm run dev
-```
-
-Build the website:
-
-```shell
-npm run build
-```
-
-Preview the production build:
-
-```shell
-npm run preview
-```
+To inspect the published output, run `npm run build` and then `npm run preview`.
+This serves the generated files in `html/`, including redirects.
 
 ## Checks
 
-Run the unit test suite:
+Follow [Checking changes](CONTRIBUTING.md#checking-changes) before pushing.
+The production build checks for missing assets and URL collisions.
 
-```shell
-npm test
-```
+| Command | What it checks |
+| --- | --- |
+| `npm run lint:md` | Markdown, including content and documentation |
+| `npm test` or `npm run test:watch` | Unit tests, once or after each edit |
+| `npm run format:check` | Prettier formatting of non-Markdown files |
+| `npm run check` | ESLint and Astro diagnostics, also available separately as `npm run lint` and `npm run astro:check` |
 
-Run tests in watch mode:
-
-```shell
-npm run test:watch
-```
-
-Format the codebase:
-
-```shell
-npm run format
-```
-
-Check formatting without writing changes (Markdown is checked by
-`npm run lint:md` instead):
-
-```shell
-npm run format:check
-```
-
-Run ESLint:
-
-```shell
-npm run lint
-```
-
-Auto-fix ESLint issues where supported:
-
-```shell
-npm run lint:fix
-```
-
-Run Markdown lint:
-
-```shell
-npm run lint:md
-```
-
-Auto-fix Markdown lint issues where supported:
-
-```shell
-npm run lint:md:fix
-```
-
-Run Astro type and content checks:
-
-```shell
-npm run astro:check
-```
-
-Run the short combined source check:
-
-```shell
-npm run check
-```
+For commands that rewrite files, see [Troubleshooting](CONTRIBUTING.md#troubleshooting).
 
 ## Link Check
 
-Build the site before running the link check:
+Install [Lychee](https://lychee.cli.rs/) separately, for example with `brew install lychee`.
+Run `npm run build && npm run linkcheck` to check the latest HTML files and anchors.
 
-```shell
-npm run build
-```
-
-Check internal links and anchors with [lychee](https://lychee.cli.rs/)
-(install it separately, e.g. `brew install lychee`):
-
-```shell
-npm run linkcheck
-```
-
-The options live in `lychee.toml`. External URLs are skipped, so only local
-files and fragment anchors are checked, which keeps CI deterministic. Write
-links to this site's own pages as root-relative paths (`/members/`): an
-absolute `https://openastronomy.org/...` link counts as external and is not
-checked.
+[lychee.toml](lychee.toml) skips external URLs to keep CI predictable. Link to this site's pages with paths like `/members/`.
+An absolute address such as `https://openastronomy.org/members/` counts as external.
 
 ## CI
 
-GitHub Actions (`.github/workflows/ci.yml`) is the merge quality gate. It runs
-formatting, source lint, Markdown lint, Astro checks, unit tests, a production
-build, and an internal link/anchor check.
+See [CI](CONTRIBUTING.md#ci) for the GitHub Actions checks and the CircleCI preview.
 
 ## Deployment
 
@@ -160,9 +78,6 @@ The [Universe_OA repository](https://github.com/OpenAstronomy/Universe_OA)
 publishes [contributor blogs](https://openastronomy.org/Universe_OA/) separately.
 Use the full URL so links work in previews. Leave `/Universe_OA/` free of local
 pages and redirects.
-
-CircleCI (`.circleci/config.yml`) builds the site and publishes the `html/`
-artifact for pull-request preview.
 
 ## Structure
 

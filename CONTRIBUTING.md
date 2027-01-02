@@ -1,26 +1,37 @@
 # Contributing to openastronomy.github.io
 
-Most changes are [GSoC ideas](#adding-gsoc-content), [member details](#adding-a-member) or [news posts](#adding-a-news-post).
-See [Code](#code) for development and testing.
+You can edit content in GitHub’s file editor and open a pull request. Use the CircleCI preview to check the result.
+For a local build, see [Checking changes](#checking-changes).
+
+| Task | Where to edit | What to check in the preview |
+| --- | --- | --- |
+| [Propose an idea](#adding-gsoc-content) | [Projects](src/content/projects) | Open the season card, project page and member links. |
+| [Add a mentor](#listing-mentors) | The idea’s Markdown file | Check the main contact and the season’s Mentors section. |
+| [Start a season](#starting-a-new-season) | [Admin list](src/data/gsoc-admins.json) and [GSoC overview](src/content/pages/gsoc/index.md) | Follow the link from the overview and check the admins. |
+| [Edit a member](#adding-a-member) | [Member directory](src/data/members.json) | Check the logo and follow each edited link. |
+| [Publish news](#adding-a-news-post) | [News posts](src/content/posts) | Read the listing and article, then check the feed. |
 
 ## Adding GSoC content
 
-1. Copy `src/content/projects/_template.md` to `src/content/projects/<year>/<suborg>/<idea>.md`.
-   Each idea needs its own URL. In the same folder, `analysis tool.md` and `analysis-tool.md` collide even if their contents are identical.
-   You can reuse an idea in a different season.
-2. Fill in `name`, `desc`, `difficulty`, `mentors` and `collaborating_projects`.
-   You can propose an idea with one mentor. Add others as they join.
-   The project needs [at least two committed mentors](src/content/pages/gsoc/suborg_guidelines.md#mentors) before it can run.
+1. Copy the [project template](src/content/projects/_template.md) to `src/content/projects/<year>/<suborg>/<idea>.md`.
+   For example, `src/content/projects/2027/sunpy/solar-maps.md` creates `/gsoc/2027/sunpy/solar-maps/`.
+   Use an existing season or [start a new one](#starting-a-new-season).
+2. Fill in `name`, `desc`, `difficulty`, `mentors` and `collaborating_projects` between the two `---` lines.
    Omit unused optional lists or leave them empty. Blank list items fail validation.
-3. Use member keys from `src/data/members.json` for `collaborating_projects`. Capitalisation is ignored.
-   External collaborators appear as plain text.
+   Write the proposal below the second `---`.
+3. In `collaborating_projects` use the keys in the [member directory](src/data/members.json).
+   For example, `astronomy-commons` links to Astronomy Data Commons. Capitalisation is ignored.
+   External collaborators appear as plain text. If a member link is missing, check the spelling of its key.
 
-Astro generates the project page at `/gsoc/<year>/<suborg>/<idea>/`, its season card and the mentors list.
+Each file needs its own URL. In one folder, `analysis tool.md` and `analysis-tool.md` collide even if their contents are identical.
+You can reuse an idea in a different season. The site builds the season card and mentor list from the proposal.
 
 ### Listing mentors
 
-Put the main contact first. Use a bare GitHub handle without `@`, or give a display name and a full HTTPS profile URL on any site.
-You can mix both formats in one proposal.
+You can propose an idea with one mentor. Add others as they join.
+Confirm [at least two committed mentors](src/content/pages/gsoc/suborg_guidelines.md#mentors) before the project runs.
+
+Put the main contact first. You can mix GitHub handles without `@` and named profiles with full HTTPS URLs.
 
 ```yaml
 mentors:
@@ -30,20 +41,24 @@ mentors:
 ```
 
 Use the same profile URL across proposals so the mentor appears once on the season page.
-GitHub handles use GitHub avatars. Named profiles show initials and the site's hostname.
+GitHub handles use GitHub avatars. Named profiles show initials and the site’s hostname.
 
 ### Starting a new season
 
-1. Add the year and admin handles to `src/data/gsoc-admins.json`. This creates `/gsoc/<year>/` even before there are any projects.
-2. Update the application status, current-year link and previous-editions list in `src/content/pages/gsoc/index.md`.
-   Run `npm test` to check that the overview links to every season.
+1. Add the four-digit year and a list of GitHub admin handles to [gsoc-admins.json](src/data/gsoc-admins.json).
+   This creates `/gsoc/<year>/` even before the first idea arrives. An empty season lists admins and shows “No mentors listed yet.”
+2. Edit the application status and current-year link in the [GSoC overview](src/content/pages/gsoc/index.md).
+   Move the previous year into the previous editions list. Run `npm test` to check the overview links to every season.
 
-Once contributors are selected, follow the [Universe_OA instructions](https://github.com/OpenAstronomy/Universe_OA#updates-for-a-new-soc-season) to set up their blog feeds and posting dates in that repository.
+Once contributors are selected, follow the [Universe_OA instructions](https://github.com/OpenAstronomy/Universe_OA#updates-for-a-new-soc-season) for blog feeds and reporting dates in that repository.
 
 ## Adding a member
 
-Put the logo in `src/assets/members/` and add an entry to `src/data/members.json`.
-Use a lowercase key without spaces. Only `name`, `url` and `logo` are required.
+Add the logo to [the member assets folder](src/assets/members) and the entry inside the outer braces of [members.json](src/data/members.json).
+Separate entries with commas. Only `name`, `url` and `logo` are required. The logo filename must match exactly, including capitalisation.
+
+Choose a stable key using lowercase letters, digits and single hyphens. The key `example` creates `/members/#example`.
+You can change the display name without breaking links. The page already uses `main`, `site-nav-links` and `who-is-part-of-openastronomy`.
 
 ```json
 {
@@ -51,98 +66,102 @@ Use a lowercase key without spaces. Only `name`, `url` and `logo` are required.
     "name": "Example",
     "url": "https://example.org/",
     "logo": "example.png",
-    "repositories": { "github": "example/project" },
+    "repositories": {
+      "github": "example/project",
+      "codeberg": "https://codeberg.org/example/project"
+    },
     "mailinglists": { "users": "mailto:users@example.org" },
-    "chats": { "matrix": "https://example.org/chat/" }
+    "chats": { "matrix": "https://example.org/chat/" },
+    "socials": { "x": "example", "mastodon": "@example@social.example.org" }
   }
 }
 ```
 
-Use the plural keys `mailinglists` and `chats` even for a single link.
-GitHub accepts an owner or `owner/repo`. Other repository hosts need the full URL.
-The build rejects unknown fields. All content fields are defined in [the validation schemas](src/lib/schemas.ts).
+- Use the plural keys `mailinglists` and `chats` even for a single link.
+- GitHub accepts an owner or `owner/repo`. Other repository hosts need a full URL.
+- Use a bare X handle and `@user@host` for Mastodon. The [validation schemas](src/lib/schemas.ts) define the accepted fields.
+- Keep existing files under `public/img/members/` in place. Universe_OA uses those public URLs.
 
 ## Adding a news post
 
-Create `src/content/posts/YYYY-MM-DD-slug.md` with this frontmatter:
+Create `YYYY-MM-DD-slug.md` directly in [posts](src/content/posts). For example, `2027-01-02-welcome.md` publishes at `/news/2027-01-02-welcome/`.
 
-```yaml
+```markdown
 ---
-title: "My post title"
-date: 2026-09-27
-summary: "One sentence about the post."
+title: "Welcome to the new season"
+date: 2027-01-02
+summary: "Project ideas are open for review."
 ---
+
+Read the [project ideas](/gsoc/2027/).
 ```
 
-`title` and `date` are required. `summary` is optional but should always be set: it is the text shown for the post on `/news/` and the page's meta description. The post is published at `/news/<file name>/`, e.g. `/news/2026-06-01-gsoc-rules/`. It also appears in `/feed.xml`.
+Set a title and an unquoted date. The date controls ordering. The filename determines the URL.
+The optional plain-text summary appears on `/news/` and supplies the page description. Put links in the article body.
+The ten newest posts appear in `/feed.xml`.
 
----
+## Checking changes
+
+Follow the [local setup](README.md#local-development). Before pushing content, run these checks from the repository root.
+
+```sh
+npm run lint:md && npm test && npm run build
+```
+
+**Run the production build even for content edits.** It catches missing logos and URL collisions that the unit tests can miss.
+For code changes, also run `npm run format:check` and `npm run check` for formatting, ESLint and Astro diagnostics.
+
+- Run `npm run preview` to inspect the latest build, including redirects and the feed.
+- With [Lychee](https://lychee.cli.rs/) installed, run `npm run linkcheck` after building. It checks local links and anchors in `html/`.
+  Follow edited external links yourself.
+
+### Troubleshooting
+
+| Symptom | First thing to check |
+| --- | --- |
+| Two files produce the same URL | Rename one file. Check for spaces, hyphens and differences in capitalisation. |
+| The build reports a missing logo | Compare `logo` in `members.json` with the filename under `src/assets/members/`. |
+| A season test fails | Make sure the overview links to every year in the admin list. |
+| A formatter or linter reports errors | Run the relevant fix command, then review the diff. |
+
+`npm run format`, `npm run lint:fix` and `npm run lint:md:fix` rewrite files. Keep unrelated edits out of your pull request.
 
 ## Code
 
-- Put logic in `src/lib/` as TypeScript. Keep Astro runtime imports out so the tests run without Astro.
-- Add focused Vitest checks in `src/lib/__tests__/` for mistakes the build or link checker could miss, such as a missing season link or a date shifting across time zones.
-- Keep `.astro` frontmatter to data fetching and small transformations.
-- Comment what is not obvious from the code (a contract, a security assumption, a workaround).
-- Naming: camelCase for variables and functions, PascalCase for types and `.astro` components, kebab-case for CSS classes.
-- Write internal links as root-relative paths with a trailing slash (`/members/`). The CircleCI preview rewrites them (`scripts/circleci-preview.sh`).
-- Before pushing, run:
-
-  ```sh
-  npm run format
-  npm run lint:fix
-  npm run lint:md:fix
-  npm test
-  ```
-
----
+- Keep data fetching and small transformations in Astro components. Put reusable logic in `src/lib/` as TypeScript.
+  Avoid Astro runtime imports there so tests can run without starting the site.
+- Add focused Vitest checks in `src/lib/__tests__/` for mistakes the build or link checker could miss, such as a date shifting across time zones.
+- Comment on non-obvious constraints, assumptions and workarounds.
+- Use camelCase for variables and functions, PascalCase for types and `.astro` components, and kebab-case for CSS classes.
+- Write internal page links as paths with a trailing slash, such as `/members/`. The [preview script](scripts/circleci-preview.sh) rewrites them for CircleCI.
 
 ## CI
 
-This project uses **two CI systems intentionally** — they serve different purposes:
+[GitHub Actions](.github/workflows/ci.yml) checks pull requests and pushes to `main`. Fix failures before merging.
+On upstream `main` it also [deploys the site](README.md#deployment).
 
-- **GitHub Actions** (`.github/workflows/ci.yml`) — quality gate for pull requests and pushes to `main`, and the deploy to GitHub Pages.
-- **CircleCI** (`.circleci/config.yml`) — generates a preview URL for pull requests via the CircleCI artifact viewer. It runs `npm run build` and rewrites links so the built HTML is browsable at the artifact URL. It does not run tests or linting.
-
-When changing the build command, update both CI configs. GitHub Actions reads the Node.js version from `.nvmrc`; CircleCI uses the `cimg/node:24` image, so change both together when moving to a new Node.js major.
-
-### GitHub Actions jobs
-
-GitHub Actions (`.github/workflows/ci.yml`) runs on pull requests and pushes to `main`. One `build` job runs, in order: Prettier, ESLint (warnings are errors), markdownlint, `astro check`, unit tests, the production build, and a lychee check of internal links and anchors. It must pass before merging. On `main` in the upstream repository, a `deploy` job then publishes the build to GitHub Pages.
-
----
+[CircleCI](.circleci/config.yml) builds a preview. Open the **Prepare preview and print its URL** step for the link.
+Keep both workflows in sync when changing the build command or the Node major version. GitHub Actions reads [`.nvmrc`](.nvmrc) and CircleCI uses a Node Docker image.
 
 ## Updating dependencies
 
-This is a static site — npm packages only affect developers and CI, not end users. **Update once per GSoC cycle** (roughly every February before the season begins) rather than continuously.
+Review npm packages once per GSoC cycle, usually in February. Address security alerts as soon as they arrive.
+[Dependabot](.github/dependabot.yml) checks GitHub Actions monthly.
 
-GitHub Actions versions are kept up to date automatically via Dependabot (monthly). npm packages are updated manually:
+Preview updates within the version ranges in `package.json`.
 
-```bash
-# See what has newer versions available
-npx npm-check-updates
-
-# Bump all versions in package.json (still respects semver)
-npx npm-check-updates -u
-
-# Install the new versions and update the lock file
-npm install
-
-# Verify nothing broke
-npm run build && npm test && npm run check && npm run format:check
+```sh
+npx npm-check-updates --target semver
 ```
 
-If `npm install` reports a peer-dependency conflict that looks wrong (a plugin that does support the new version being rejected), the stale lock file is usually the cause — regenerate it:
+Review the proposed changes, then apply them and update the lockfile.
 
-```bash
-rm -rf node_modules package-lock.json
+```sh
+npx npm-check-updates --target semver -u
 npm install
 ```
 
-Major-version bumps usually need migration steps; the error messages typically link the package's upgrade guide.
-
-TypeScript stays on 6.x until `@astrojs/check` and `typescript-eslint` accept 7.x (their peer ranges stop at 6); `.ncurc.json` makes `npm-check-updates` skip it. Remove that file once they do.
-
-Commit both `package.json` and `package-lock.json` together. If `npm run build` or `npm test` fails after the update, check the changelog for the offending package and either fix the issue or pin that package back to the previous version.
-
-**Security alerts**: if GitHub raises a Dependabot security alert for a specific npm package, fix that immediately regardless of the regular update schedule. With "Dependabot security updates" enabled in the repository settings (Settings → Code security), Dependabot opens the fix PR itself.
+- Review major upgrades separately and read the migration notes.
+- [`.ncurc.json`](.ncurc.json) skips TypeScript. Keep it on 6.x until both `@astrojs/check` and `typescript-eslint` support 7.x.
+- If npm reports a peer dependency conflict, check which versions each package supports. Choose compatible versions and rerun `npm install`.
+- Review the diff, run the [content and code checks](#checking-changes) and commit `package.json` and `package-lock.json` together.
