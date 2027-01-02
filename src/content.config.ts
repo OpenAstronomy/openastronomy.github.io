@@ -1,7 +1,6 @@
 import { defineCollection } from "astro:content";
-import { file, glob } from "astro/loaders";
+import { glob } from "astro/loaders";
 import { z } from "astro/zod";
-import { members } from "./lib/members.ts";
 
 const posts = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/posts" }),
@@ -49,49 +48,4 @@ const projects = defineCollection({
     .strict(),
 });
 
-// Contributor projects that are not OpenAstronomy members.
-const EXTERNAL_PROJECTS = ["HelioPy", "TimeLab", "irsa-fornax"];
-
-const window = z
-  .object({
-    start: z.coerce.date(),
-    end: z.coerce.date(),
-  })
-  .strict()
-  .refine((w) => w.end > w.start, "end must be after start");
-
-const contributor = z
-  .object({
-    name: z.string().trim().min(1),
-    project: z
-      .string()
-      .refine(
-        (key) => Object.hasOwn(members, key) || EXTERNAL_PROJECTS.includes(key),
-        {
-          error: (issue) =>
-            `"${issue.input}" is not a src/data/members.json key or listed in EXTERNAL_PROJECTS`,
-        },
-      ),
-    feed: z.url({ protocol: /^https?$/ }),
-  })
-  .strict();
-
-// Contributor blog seasons for /universe-oa/, keyed by year.
-const seasons = defineCollection({
-  loader: file("src/data/universe/seasons.yml"),
-  schema: z
-    .object({
-      // The first window is the optional one, so the order matters.
-      windows: z
-        .array(window)
-        .refine(
-          (windows) =>
-            windows.every((w, i) => i === 0 || w.start >= windows[i - 1].end),
-          "windows must be in date order and must not overlap",
-        ),
-      contributors: z.array(contributor).min(1),
-    })
-    .strict(),
-});
-
-export const collections = { posts, pages, projects, seasons };
+export const collections = { posts, pages, projects };

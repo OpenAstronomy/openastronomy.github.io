@@ -71,7 +71,7 @@ Project-specific questions go to that project's own chat — find the links on t
 
 **Where will my work be visible?**
 
-Accepted contributors write a blog post at least every two weeks; the feeds are collected on the [contributor blogs page](../../universe-oa/).
+Accepted contributors write a blog post at least every two weeks; the feeds are collected on the [contributor blogs page](https://openastronomy.org/Universe_OA/).
 
 ## Testimonials
 

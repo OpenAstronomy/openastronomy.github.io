@@ -63,5 +63,5 @@ These organizations collaborate on various scientific computing initiatives and 
 [OpenAstronomy Contributor Guide]: ./contributor_guidelines/
 [Python Software Foundation]: http://python-gsoc.org/
 [GSoC Contributor Guide]: https://google.github.io/gsocguides/student/
-[OpenAstronomy Universe]: ../universe-oa/
+[OpenAstronomy Universe]: https://openastronomy.org/Universe_OA/
 [Now You Know It!: Getting selected in Outreachy by Kriti Singh]: https://github.com/kritisingh1/numpy/wiki/Now-You-Know-It!-:-Getting-selected-in-Outreachy

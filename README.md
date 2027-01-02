@@ -131,8 +131,7 @@ build, and an internal link/anchor check.
 ## Deployment
 
 Pushes to `main` on `OpenAstronomy/openastronomy.github.io` deploy `html/` to
-GitHub Pages from the `Deploy to GitHub Pages` CI job. The daily scheduled run
-also deploys, which refreshes the `/universe-oa/` feed statuses.
+GitHub Pages from the `Deploy to GitHub Pages` CI job.
 
 This needs **Settings → Pages → Source** set to **GitHub Actions**. When moving
 off the old Jekyll site, switch that setting _before_ merging the Astro rewrite:
@@ -140,10 +139,6 @@ the old branch build would publish the raw source tree. Actions deploys ignore
 `CNAME` files: the custom domain comes from **Settings → Pages → Custom
 domain**. The root `CNAME` only keeps that domain set if the old branch build
 runs before the switch, and can be deleted afterwards.
-
-GitHub disables scheduled workflows after 60 days without commits to the
-repository. If `/universe-oa/` stops updating, re-enable the CI workflow under
-**Actions → CI**.
 
 The build must keep `.well-known/matrix/` (Matrix server discovery for
 `openastronomy.org`); CI fails if it is missing.
@@ -153,20 +148,18 @@ The Fira Sans font files are downloaded from Google Fonts during the build
 download fails the build only warns and falls back to system fonts, so CI
 also fails when `html/_astro/fonts/` has no font files; re-run the job.
 
-The old Jekyll URLs that other sites link to (`/gsoc/gsoc2026/` season pages,
-the GSoC guide `*.html` pages, `/news.html`, the old post URLs and
-`/Universe_OA/`) redirect through `src/pages/[...legacy].ts`, using the frozen
-list in `src/data/legacy-redirects.json`. Other old URLs (such as the
-`/projects/*.html` fragments the old ideas app loaded) are not kept.
+The old Jekyll URLs for GSoC seasons and guides, `/news.html` and individual
+posts redirect through `src/pages/[...legacy].ts` using the list in
+`src/data/legacy-redirects.json`. Other old URLs (such as the `/projects/*.html`
+fragments the old ideas app loaded) are not kept.
 
 The redirect stubs only exist in the built site. Check them with
 `npm run build && npm run preview`; `npm run dev` answers those URLs with 404.
 
-`/Universe_OA/` is also published by the Universe_OA repository's own Pages
-site, and a repository's site conflicts with a folder of the same name here.
-The two redirects for that path are only reliably served once that site is
-unpublished (**Settings → Pages** in that repository). After retiring it,
-check that `/Universe_OA/` lands on `/universe-oa/`.
+The [Universe_OA repository](https://github.com/OpenAstronomy/Universe_OA)
+publishes [contributor blogs](https://openastronomy.org/Universe_OA/) separately.
+Use the full URL so links work in previews. Leave `/Universe_OA/` free of local
+pages and redirects.
 
 CircleCI (`.circleci/config.yml`) builds the site and publishes the `html/`
 artifact for pull-request preview.
@@ -174,18 +167,15 @@ artifact for pull-request preview.
 ## Structure
 
 - `public/` contains static passthrough assets such as `robots.txt`, Open Graph
-  images, and raw files. `public/img/logo/` keeps the logo URLs that the PyAstro
-  and GitHub Actions workflow docs sites hotlink, and `public/img/members/` the
-  member logos the Universe_OA aggregator uses (delete it once that site is
-  retired); the site itself uses the copies in `src/assets/`.
+  images, and raw files. Keep the logo URLs in `public/img/logo/` for PyAstro
+  and the GitHub Actions workflow docs, and `public/img/members/` for Universe_OA.
+  The main site uses the copies in `src/assets/`.
 - `src/assets/` contains assets processed by Astro, including member logos and
   backgrounds.
 - `src/components/` contains shared Astro components.
 - `src/content/` contains the Markdown content: news `posts/`, prose `pages/`
   (the GSoC guides) and GSoC `projects/` (one file per project idea).
 - `src/data/` contains JSON data used by pages and components.
-  `src/data/universe/` configures the `/universe-oa/` contributor blog feed
-  checker and archive.
 - `src/layouts/` contains page and post layout components.
 - `src/lib/` contains reusable JavaScript and TypeScript helpers plus unit
   tests.

@@ -50,9 +50,10 @@ For a new season, also:
 
 1. Add the season admins to `src/data/gsoc-admins.json`. This also creates the season page at `/gsoc/<year>/`.
 2. Update the application status, current-year link and previous-editions list in `src/content/pages/gsoc/index.md`.
-3. Update `src/data/universe/seasons.yml` with the season's posting windows and contributor feeds once contributors are selected (see `src/data/universe/README.md`).
 
-Project cards, project pages, and the mentors list are generated automatically from the project files; no route or layout changes are needed.
+Astro generates project cards, project pages and the mentors list from the project files.
+
+Once contributors are selected, follow the [Universe_OA instructions](https://github.com/OpenAstronomy/Universe_OA#updates-for-a-new-soc-season) to set up their blog feeds and posting dates in that repository.
 
 ---
 

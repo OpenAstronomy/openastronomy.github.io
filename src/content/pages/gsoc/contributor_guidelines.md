@@ -108,7 +108,7 @@ We expect you to:
 
 - Be online and active during your working hours in your sub-organization chat.
 - Publish a blog post at least once every two weeks.
-  Your blog's RSS feed is registered when you are accepted, and your posts are tracked on the [contributor blogs page](../../universe-oa/).
+  Your blog's RSS feed is registered when you are accepted, and your posts are tracked on the [contributor blogs page](https://openastronomy.org/Universe_OA/).
 - Participate in weekly meetings with your mentors.
 - Contact your mentors or OpenAstronomy admins early if any issues arise.
 
