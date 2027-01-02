@@ -5,7 +5,7 @@ astropy:
   repositories:
     github: astropy/astropy
   mailinglist:
-    users: http://mail.python.org/mailman/listinfo/astropy
+    users: https://mail.python.org/mailman3/lists/astropy.python.org/
     devs: http://groups.google.com/group/astropy-dev
   chat:
     slack: http://joinslack.astropy.org/
@@ -290,7 +290,7 @@ radis:
 sherpa:
   name: Sherpa
   logo: sherpa_logo.gif
-  url: http://cxc.cfa.harvard.edu/contrib/sherpa/
+  url: https://cxc.cfa.harvard.edu/contrib/sherpa/
   repositories:
     github: sherpa/sherpa/
   description: >-
