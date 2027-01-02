@@ -41,6 +41,7 @@ it.each([
   { name: " " },
   { desc: "" },
   { difficulty: " " },
+  { mentors: [] },
   { mentors: [""] },
   { mentors: ["https://codeberg.org/sam"] },
   { mentors: [{ name: " ", url: "https://codeberg.org/sam" }] },
@@ -54,13 +55,13 @@ it.each([
   expect(projectSchema.safeParse({ ...idea, ...fields }).success).toBe(false);
 });
 
-it("handles an archived idea with one mentor and an empty issues field", () => {
+it("accepts a new idea with one mentor and an empty issues field", () => {
   const data = projectSchema.parse({
     ...idea,
     mentors: [" alice "],
     issues: null,
   });
-  const project = buildProjectMeta({ id: "2023/sunpy/idea", data });
+  const project = buildProjectMeta({ id: "2027/sunpy/idea", data });
   expect(project.mentors[0].url).toBe("https://github.com/alice");
   expect(project.issues).toEqual([]);
 });

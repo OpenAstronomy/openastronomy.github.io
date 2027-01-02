@@ -44,7 +44,7 @@ export const projectSchema = z.strictObject({
   name: text,
   desc: text,
   difficulty: text,
-  // Some archived ideas have only one mentor.
+  // Ideas can be proposed while a second mentor is still being recruited.
   mentors: z.array(mentor).min(1, "List at least one mentor"),
   collaborating_projects: requiredList,
   requirements: optionalList,

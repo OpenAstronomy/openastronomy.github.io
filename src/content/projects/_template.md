@@ -14,7 +14,8 @@ difficulty: low
 issues:
   - https://github.com/org/org_repo/issues/4444
   - https://github.com/org/org_repo/issues/5555
-# List at least two mentors, with the main contact first.
+# Put the main contact first. You can propose an idea with one mentor.
+# Add others as they join. The project needs at least two mentors to run.
 # Use a GitHub handle without @ or a name and HTTPS profile URL on any site.
 mentors:
   - astrorobot

@@ -9,7 +9,8 @@ See [Code](#code) for development and testing.
    Each idea needs its own URL. In the same folder, `analysis tool.md` and `analysis-tool.md` collide even if their contents are identical.
    You can reuse an idea in a different season.
 2. Fill in `name`, `desc`, `difficulty`, `mentors` and `collaborating_projects`.
-   List [at least two mentors](src/content/pages/gsoc/suborg_guidelines.md) for new ideas. The build accepts one for archived ideas.
+   You can propose an idea with one mentor. Add others as they join.
+   The project needs [at least two committed mentors](src/content/pages/gsoc/suborg_guidelines.md#mentors) before it can run.
    Omit unused optional lists or leave them empty. Blank list items fail validation.
 3. Use member keys from `src/data/members.json` for `collaborating_projects`. Capitalisation is ignored.
    External collaborators appear as plain text.

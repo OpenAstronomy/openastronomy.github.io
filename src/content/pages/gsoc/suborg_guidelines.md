@@ -29,7 +29,7 @@ You need the following:
 
 - Time! How much? a fair bit.
 - Ideas! How many? One is enough. How good? more about this below.
-- Helpers! You need mentors, at least two mentors per idea.
+- Helpers! You can propose an idea with one mentor.
 
 Let's look into that in more detail:
 
@@ -71,7 +71,7 @@ Our [contributor guidelines][contributor guidelines] tell applicants to assume A
 
 ### Mentors
 
-For each project idea you need to have at least **two** mentors that are committed to participate in the programme.
+Add mentors as they join. Each project needs at least **two** committed mentors before it can run.
 The mentors need most importantly be familiar with the repository, normally they are real core-contributors, they need to be familiar with the idea and have some idea on how that could be implemented.
 
 The mentors also need to have time for the project.
