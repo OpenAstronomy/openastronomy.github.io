@@ -5,8 +5,7 @@ requirements:
  - Quite familiar with Python.
  - Previous QT or GUI experience would be nice
 difficulty: Medium to High
-issues:
-- None
+issues: []
 mentors:
  - Cadair
  - nabobalis
