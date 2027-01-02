@@ -7,7 +7,7 @@
       "github": "astropy/astropy"
     },
     "mailinglists": {
-      "users": "http://mail.python.org/mailman/listinfo/astropy",
+      "users": "https://mail.python.org/mailman3/lists/astropy.python.org/",
       "devs": "http://groups.google.com/group/astropy-dev"
     },
     "chats": {
@@ -242,7 +242,7 @@
   "sherpa": {
     "name": "Sherpa",
     "logo": "sherpa_logo.png",
-    "url": "http://cxc.cfa.harvard.edu/contrib/sherpa/",
+    "url": "https://cxc.cfa.harvard.edu/contrib/sherpa/",
     "repositories": {
       "github": "sherpa/sherpa/"
     },
