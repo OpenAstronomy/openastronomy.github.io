@@ -8,9 +8,9 @@ guidance, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Requirements
 
-- [Node.js](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
-  22.22.3+, 24.16+ or 26.3+ (CI uses the version in `.nvmrc`)
-- npm
+Use npm and the latest [Node.js](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
+24 release to match the CI version in [`.nvmrc`](.nvmrc).
+See `engines.node` in [package.json](package.json) for other supported versions.
 
 ## Local Development
 
