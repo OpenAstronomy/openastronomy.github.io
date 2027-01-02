@@ -13,16 +13,13 @@ jobs:
           name: Build site
           command: npm run build
       - run:
-          name: Patch links for the artifact viewer
+          name: Prepare preview and print its URL
           command: |
             sh scripts/circleci-preview.sh \
               "/output/job/${CIRCLE_WORKFLOW_JOB_ID}/artifacts/${CIRCLE_NODE_INDEX}/html"
       - store_artifacts:
           path: html
           destination: html
-      - run:
-          name: "Preview URL"
-          command: echo "https://output.circle-artifacts.com/output/job/${CIRCLE_WORKFLOW_JOB_ID}/artifacts/${CIRCLE_NODE_INDEX}/html/index.html"
 
 workflows:
   preview_website:

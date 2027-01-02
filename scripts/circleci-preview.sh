@@ -1,8 +1,8 @@
 #!/bin/sh
-# Makes html/ browsable from the CircleCI artifact viewer, which serves it
-# under a path prefix and has no directory index: root-relative links (and
-# redirect-stub targets) get the prefix, and directory links point at
-# index.html. `sed -i.bak -E` behaves the same with GNU and BSD sed.
+# The CircleCI artifact viewer serves html/ under a path prefix. Rewrite
+# root-relative links and redirect targets, and use explicit index.html
+# paths so previews also work in viewers without directory indexes.
+# `sed -i.bak -E` behaves the same with GNU and BSD sed.
 #
 # Usage: sh scripts/circleci-preview.sh "/output/job/$JOB_ID/artifacts/$NODE/html"
 set -e
@@ -17,4 +17,4 @@ find html -name '*.html' -exec sed -i.bak -E \
   -e "s@url\(\"/([^/])@url(\"$PREFIX/\1@g" \
   {} +
 find html -name '*.html.bak' -delete
-echo "Patched links for base: $PREFIX"
+echo "https://output.circle-artifacts.com${PREFIX}/index.html"
