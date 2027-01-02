@@ -34,6 +34,9 @@ jobs:
       - name: Astro type check
         run: npm run astro:check
       - name: Run unit tests
+        # A UTC runner would hide accidental use of local time for news dates.
+        env:
+          TZ: America/Los_Angeles
         run: npm test
       - name: Build site
         run: npm run build

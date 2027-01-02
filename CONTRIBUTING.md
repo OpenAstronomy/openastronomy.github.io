@@ -64,7 +64,8 @@ summary: "One sentence about the post."
 
 ## Code
 
-- Put logic in `src/lib/` as TypeScript, with a Vitest test in `src/lib/__tests__/` for anything with branches, parsing or dates. Keep Astro runtime imports out of `src/lib/` so the tests run without Astro.
+- Put logic in `src/lib/` as TypeScript. Keep Astro runtime imports out so the tests run without Astro.
+- Add focused Vitest checks in `src/lib/__tests__/` for mistakes the build or link checker could miss, such as a missing season link or a date shifting across time zones.
 - Keep `.astro` frontmatter to data fetching and small transformations.
 - Comment what is not obvious from the code (a contract, a security assumption, a workaround).
 - Naming: camelCase for variables and functions, PascalCase for types and `.astro` components, kebab-case for CSS classes.
