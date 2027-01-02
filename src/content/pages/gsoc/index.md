@@ -11,7 +11,8 @@ description: "OpenAstronomy in Google Summer of Code: current project ideas, pre
 
 ## GSoC & OpenAstronomy
 
-OpenAstronomy is an umbrella organisation which collects project ideas from any of its members and has been a mentoring organisation since 2016.
+OpenAstronomy is an umbrella organisation which collects project ideas from any of its members.
+OpenAstronomy has been a GSoC mentoring organisation since 2016 and it's applying to participate in 2027.
 
 Contributor applications to OpenAstronomy projects follows the same rules as the [Python Software Foundation] and the [GSoC Contributor Guide].
 [We have also our own guide on what we consider a good application for OpenAstronomy.][OpenAstronomy Contributor Guide]
@@ -25,11 +26,12 @@ Contributor applications to OpenAstronomy projects follows the same rules as the
 
 ## Current project ideas
 
-- [2026](./2026/)
+- [2027](./2027/)
 
 <details>
 <summary>Previous editions</summary>
 <ul>
+  <li><a href="./2026/">2026</a></li>
   <li><a href="./2025/">2025</a></li>
   <li><a href="./2024/">2024</a></li>
   <li><a href="./2023/">2023</a></li>

@@ -4,6 +4,7 @@
   "/2018/09/24/dotastro.html": "/news/2018-09-24-dotastro/",
   "/2019/07/29/pyastro.html": "/news/2019-07-29-pyastro/",
   "/2026/06/01/GSoC-rules.html": "/news/2026-06-01-gsoc-rules/",
+  "/2026/12/01/GSoC-newOA.html": "/news/2026-12-01-gsoc-newoa/",
   "/Universe_OA/": "/universe-oa/",
   "/Universe_OA/archive.html": "/universe-oa/archive/",
   "/gsoc/background.html": "/gsoc/background/",
@@ -20,6 +21,7 @@
   "/gsoc/gsoc2024/": "/gsoc/2024/",
   "/gsoc/gsoc2025/": "/gsoc/2025/",
   "/gsoc/gsoc2026/": "/gsoc/2026/",
+  "/gsoc/gsoc2027/": "/gsoc/2027/",
   "/gsoc/suborg_guidelines.html": "/gsoc/suborg_guidelines/",
   "/news.html": "/news/"
 }

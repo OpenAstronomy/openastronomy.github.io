@@ -28,14 +28,21 @@ describe("formatMemberLink", () => {
     expect(result.href).toBe("/members/#sunpy");
   });
 
+  it("links mixed-case project keys to the member's contacts", () => {
+    expect(formatMemberLink("juliaAstro")).toEqual({
+      label: "JuliaAstro",
+      href: "/members/#juliaastro",
+    });
+  });
+
   it("slugifies multi-word member names for the href anchor", () => {
     const result = formatMemberLink("astronomy-commons");
     expect(result.href).toContain("#astronomy-data-commons");
   });
 
   it("returns the raw key with a null href for an unknown member", () => {
-    const result = formatMemberLink("unknown-org");
-    expect(result.label).toBe("unknown-org");
+    const result = formatMemberLink("Unknown-Org");
+    expect(result.label).toBe("Unknown-Org");
     expect(result.href).toBeNull();
   });
 });

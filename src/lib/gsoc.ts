@@ -38,8 +38,10 @@ export type ProjectMetadataRow = {
  * label + href into `/members/#<slug>`; other projects stay plain text.
  */
 export const formatMemberLink = (key: string): CollaboratorLink => {
-  if (!Object.hasOwn(members, key)) return { label: key, href: null };
-  const { name } = members[key];
+  // Project files sometimes use mixed case (e.g. juliaAstro).
+  const memberKey = key.toLowerCase();
+  if (!Object.hasOwn(members, memberKey)) return { label: key, href: null };
+  const { name } = members[memberKey];
   return { label: name, href: `/members/#${slugify(name)}` };
 };
 
