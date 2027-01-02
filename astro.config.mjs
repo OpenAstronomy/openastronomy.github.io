@@ -4,7 +4,7 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: "https://openastronomy.org",
   trailingSlash: "always",
-  // Two filenames can produce the same URL, leaving one proposal unpublished.
+  // Two routes can produce the same URL, leaving one page unpublished.
   prerenderConflictBehavior: "error",
   outDir: "html",
   integrations: [sitemap()],

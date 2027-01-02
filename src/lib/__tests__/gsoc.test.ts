@@ -1,8 +1,7 @@
-import { describe, it, expect } from "vitest";
+import { it, expect } from "vitest";
 import overview from "../../content/pages/gsoc/index.md?raw";
 import {
   admins,
-  assertAllProjectsLoaded,
   buildProjectMeta,
   formatProfile,
   getProjectCardRows,
@@ -114,26 +113,6 @@ it("links mixed-case member keys and keeps external collaborators as text", () =
     },
     { label: "External-Org", href: null },
   ]);
-});
-
-describe("assertAllProjectsLoaded", () => {
-  const source = "src/content/projects/2027/sunpy/analysis-tool.md";
-  const copy = "src/content/projects/2027/sunpy/analysis tool.md";
-
-  it("names a proposal that Astro silently combined with another", () => {
-    expect(() =>
-      assertAllProjectsLoaded(
-        [`/${source}`, `/${copy}`],
-        [{ filePath: source }],
-      ),
-    ).toThrow(copy);
-  });
-
-  it("allows a rename when Astro caches the previous filename", () => {
-    expect(() =>
-      assertAllProjectsLoaded([`/${copy}`], [{ filePath: source }]),
-    ).not.toThrow();
-  });
 });
 
 it.each(["2027/idea", "2027/sunpy/nested/idea", "2027//idea"])(

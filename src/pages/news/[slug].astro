@@ -1,10 +1,13 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import PostLayout from "../../layouts/PostLayout.astro";
+import { assertAllEntriesLoaded } from "../../lib/content.ts";
 
 // Posts live at /news/<file name>/, e.g. /news/2026-06-01-gsoc-rules/.
 export async function getStaticPaths() {
   const posts = await getCollection("posts");
+  const files = Object.keys(import.meta.glob("/src/content/posts/**/*.md"));
+  assertAllEntriesLoaded(files, posts);
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 

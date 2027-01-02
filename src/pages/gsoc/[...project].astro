@@ -2,7 +2,8 @@
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectBody from "../../components/gsoc/ProjectBody.astro";
-import { assertAllProjectsLoaded, buildProjectMeta } from "../../lib/gsoc.ts";
+import { assertAllEntriesLoaded } from "../../lib/content.ts";
+import { buildProjectMeta } from "../../lib/gsoc.ts";
 
 // One page per project idea in src/content/projects/, at
 // /gsoc/<year>/<suborg>/<file>/.
@@ -15,7 +16,7 @@ export async function getStaticPaths() {
       "!/src/content/projects/**/_*.md",
     ]),
   );
-  assertAllProjectsLoaded(files, entries);
+  assertAllEntriesLoaded(files, entries);
   return entries.map((entry) => ({
     params: { project: entry.id },
     props: { entry },

@@ -2,6 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { pageSchema, postSchema, projectSchema } from "./lib/schemas.ts";
 
+// Keep these patterns in sync with the file counts in each collection's getStaticPaths.
 const posts = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/posts" }),
   schema: postSchema,
