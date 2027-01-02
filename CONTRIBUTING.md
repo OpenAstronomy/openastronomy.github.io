@@ -16,6 +16,21 @@ See [Code](#code) for development and testing.
 
 Astro generates the project page at `/gsoc/<year>/<suborg>/<idea>/`, its season card and the mentors list.
 
+### Listing mentors
+
+Put the main contact first. Use a bare GitHub handle without `@`, or give a display name and a full HTTPS profile URL on any site.
+You can mix both formats in one proposal.
+
+```yaml
+mentors:
+  - astrorobot
+  - name: Sam Rivera
+    url: https://codeberg.org/sam
+```
+
+Use the same profile URL across proposals so the mentor appears once on the season page.
+GitHub handles use GitHub avatars. Named profiles show initials and the site's hostname.
+
 ### Starting a new season
 
 1. Add the year and admin handles to `src/data/gsoc-admins.json`. This creates `/gsoc/<year>/` even before there are any projects.

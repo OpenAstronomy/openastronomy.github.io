@@ -33,12 +33,8 @@ const rows = getProjectDetailRows(project);
   {project.mentors.map((mentor, index) => (
     <>
       {index > 0 ? ", " : ""}
-      <a
-        href={`https://github.com/${mentor}`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        @{mentor}
+      <a href={mentor.url} target="_blank" rel="noopener noreferrer">
+        {mentor.label}
       </a>
     </>
   ))}

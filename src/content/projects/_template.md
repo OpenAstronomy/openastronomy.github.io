@@ -15,10 +15,11 @@ issues:
   - https://github.com/org/org_repo/issues/4444
   - https://github.com/org/org_repo/issues/5555
 # List at least two mentors, with the main contact first.
-# GitHub or GitLab handles
+# Use a GitHub handle without @ or a name and HTTPS profile URL on any site.
 mentors:
   - astrorobot
-  - stargazer
+  - name: Sam Rivera
+    url: https://codeberg.org/sam
 # The programme under this project wish to run. At the moment only GSOC is available
 initiatives:
   - GSOC

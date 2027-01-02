@@ -24,6 +24,49 @@ type ProjectEntry = Pick<
   "id" | "filePath" | "data"
 >;
 
+function initials(name: string) {
+  const words = name.split(/\s+/);
+  return words
+    .filter((_, i) => i === 0 || i === words.length - 1)
+    .map((word) => Array.from(word)[0])
+    .join("")
+    .toUpperCase();
+}
+
+/** Cards show the name, while profile links include the @ for GitHub handles. */
+export function formatProfile(person: ProjectEntry["data"]["mentors"][number]) {
+  const isHandle = typeof person === "string";
+  const name = isHandle ? person : person.name;
+  const url = isHandle ? `https://github.com/${name}` : person.url;
+  return {
+    name,
+    url,
+    label: isHandle ? `@${name}` : name,
+    avatar: isHandle
+      ? `https://avatars.githubusercontent.com/${name}?s=160`
+      : null,
+    initials: isHandle ? null : initials(name),
+    host: isHandle ? null : new URL(url).host,
+  };
+}
+
+export type Profile = ReturnType<typeof formatProfile>;
+
+/** Keep the first occurrence so the main contact stays first on each idea. */
+export function uniqueProfiles(people: Profile[]) {
+  const profiles = new Map<string, Profile>();
+  for (const person of people) {
+    const key = new URL(person.url);
+    // GitHub handles ignore case. Other sites can have case-sensitive paths.
+    if (key.hostname === "github.com") {
+      key.pathname = key.pathname.toLowerCase();
+    }
+    key.pathname = key.pathname.replace(/\/$/, "");
+    if (!profiles.has(key.href)) profiles.set(key.href, person);
+  }
+  return [...profiles.values()];
+}
+
 /** Astro can silently combine files with the same URL and identical contents. */
 export function assertAllProjectsLoaded(
   files: string[],
@@ -65,7 +108,7 @@ export const buildProjectMeta = ({ id, filePath, data }: ProjectEntry) => {
     desc: data.desc,
     difficulty: data.difficulty,
     requirements: data.requirements ?? [],
-    mentors: data.mentors,
+    mentors: uniqueProfiles(data.mentors.map(formatProfile)),
     initiatives: data.initiatives ?? [],
     projectSize: data.project_size ?? [],
     tags: data.tags ?? [],
@@ -89,6 +132,9 @@ export const getProjectDetailRows = (project: ProjectMeta) =>
 
 /** The same rows for a season-page card, led by the mentors. */
 export const getProjectCardRows = (project: ProjectMeta) => [
-  row("Mentors", project.mentors),
+  row(
+    "Mentors",
+    project.mentors.map((mentor) => mentor.name),
+  ),
   ...getProjectDetailRows(project),
 ];

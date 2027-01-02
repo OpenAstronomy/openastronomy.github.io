@@ -1,6 +1,13 @@
 import { describe, it, expect } from "vitest";
 import overview from "../../content/pages/gsoc/index.md?raw";
-import { admins, assertAllProjectsLoaded, buildProjectMeta } from "../gsoc.ts";
+import {
+  admins,
+  assertAllProjectsLoaded,
+  buildProjectMeta,
+  formatProfile,
+  getProjectCardRows,
+  uniqueProfiles,
+} from "../gsoc.ts";
 import { adminsSchema, projectSchema } from "../schemas.ts";
 
 // The first two seasons have standalone Markdown pages without admin entries.
@@ -35,6 +42,12 @@ it.each([
   { desc: "" },
   { difficulty: " " },
   { mentors: [""] },
+  { mentors: ["https://codeberg.org/sam"] },
+  { mentors: [{ name: " ", url: "https://codeberg.org/sam" }] },
+  { mentors: [{ name: "Sam" }] },
+  { mentors: [{ name: "Sam", url: "https:sam" }] },
+  { mentors: [{ name: "Sam", url: "http://codeberg.org/sam" }] },
+  { mentors: [{ name: "Sam", url: "https://user:pass@example.org/" }] },
   { collaborating_projects: ["  "] },
   { issues: ["not a URL"] },
 ])("rejects invalid project fields %o", (fields) => {
@@ -48,8 +61,41 @@ it("handles an archived idea with one mentor and an empty issues field", () => {
     issues: null,
   });
   const project = buildProjectMeta({ id: "2023/sunpy/idea", data });
-  expect(project.mentors).toEqual(["alice"]);
+  expect(project.mentors[0].url).toBe("https://github.com/alice");
   expect(project.issues).toEqual([]);
+});
+
+it("keeps the main contact first and uses the supplied name and profile URL", () => {
+  const sam = { name: "Sam Rivera", url: "https://codeberg.org/sam" };
+  const data = projectSchema.parse({ ...idea, mentors: [sam, "alice"] });
+  const project = buildProjectMeta({ id: "2027/sunpy/idea", data });
+  expect(project.mentors[0]).toMatchObject({ ...sam, initials: "SR" });
+  expect(project.mentors[1]).toMatchObject({
+    label: "@alice",
+    url: "https://github.com/alice",
+    avatar: "https://avatars.githubusercontent.com/alice?s=160",
+  });
+  expect(getProjectCardRows(project)).toContainEqual({
+    label: "Mentors",
+    values: [sam.name, "alice"],
+  });
+});
+
+it("lists a shared profile once while keeping namesakes on different hosts", () => {
+  const sam = { name: "Sam", url: "https://codeberg.org/sam" };
+  const other = { name: "Sam", url: "https://git.example.edu/people/sam" };
+  const profiles = [
+    sam,
+    { ...sam },
+    other,
+    "Alice",
+    { name: "Alice", url: "https://github.com/alice/" },
+  ].map(formatProfile);
+  expect(uniqueProfiles(profiles).map((p) => p.url)).toEqual([
+    sam.url,
+    other.url,
+    "https://github.com/Alice",
+  ]);
 });
 
 it("links mixed-case member keys and keeps external collaborators as text", () => {

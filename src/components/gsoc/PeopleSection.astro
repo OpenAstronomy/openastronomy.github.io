@@ -1,12 +1,14 @@
 ---
+import type { Profile } from "../../lib/gsoc.ts";
+
 type Props = {
   id: string;
   heading: string;
   intro: string;
-  handles: string[];
+  people: Profile[];
 };
 
-const { id, heading, intro, handles } = Astro.props;
+const { id, heading, intro, people } = Astro.props;
 ---
 
 <section {id}>
@@ -17,25 +19,28 @@ const { id, heading, intro, handles } = Astro.props;
   </h2>
   <p>{intro}</p>
   <div class="gsoc-people-grid">
-    {handles.map((handle) => (
+    {people.map((person) => (
       <div>
-        <img
-          src={`https://avatars.githubusercontent.com/${handle}?s=160`}
-          alt=""
-          height="80"
-          width="80"
-          loading="lazy"
-          decoding="async"
-        />
+        {person.avatar ? (
+          <img
+            src={person.avatar}
+            alt=""
+            height="80"
+            width="80"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <span class="gsoc-initials" aria-hidden="true">
+            {person.initials}
+          </span>
+        )}
         <div>
-          <a
-            href={`https://github.com/${handle}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            @{handle}
+          <a href={person.url} target="_blank" rel="noopener noreferrer">
+            {person.label}
           </a>
         </div>
+        {person.host && <small>{person.host}</small>}
       </div>
     ))}
   </div>

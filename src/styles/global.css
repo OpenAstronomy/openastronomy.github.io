@@ -491,6 +491,23 @@ blockquote {
   margin-top: 16px;
 }
 
-.gsoc-people-grid img {
+.gsoc-people-grid img,
+.gsoc-initials {
   border-radius: 50%;
+}
+
+.gsoc-initials {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 4px;
+  width: 80px;
+  height: 80px;
+  background: #d6f2ea;
+  color: #11654f;
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.gsoc-people-grid small {
+  color: #5c5c5c;
 }

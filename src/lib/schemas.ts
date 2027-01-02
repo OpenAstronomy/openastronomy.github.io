@@ -14,6 +14,24 @@ const requiredList = z.array(text).min(1, "List at least one entry");
 // A key left empty in frontmatter (e.g. `issues:`) is null.
 const optionalList = z.array(text).nullish();
 
+const mentorFormat =
+  "Use a GitHub handle without @ or provide name and url for an HTTPS profile";
+const githubHandle = text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/i, mentorFormat);
+const namedProfile = z.strictObject({
+  name: text,
+  url: text.refine((value) => {
+    // URL.parse alone would accept a missing double slash, e.g. https:sam.
+    const url = URL.parse(value);
+    return (
+      /^https:\/\/[^/\\\s][^\\\s]*$/i.test(value) &&
+      url &&
+      !url.username &&
+      !url.password
+    );
+  }, "Use a full HTTPS profile URL without credentials"),
+});
+const mentor = z.union([githubHandle, namedProfile], { error: mentorFormat });
+
 export const adminsSchema = z.record(
   z.string().regex(/^\d{4}$/),
   requiredList,
@@ -27,7 +45,7 @@ export const projectSchema = z.strictObject({
   desc: text,
   difficulty: text,
   // Some archived ideas have only one mentor.
-  mentors: requiredList,
+  mentors: z.array(mentor).min(1, "List at least one mentor"),
   collaborating_projects: requiredList,
   requirements: optionalList,
   initiatives: optionalList,

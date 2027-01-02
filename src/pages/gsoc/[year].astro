@@ -3,7 +3,12 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectCard from "../../components/gsoc/ProjectCard.astro";
 import PeopleSection from "../../components/gsoc/PeopleSection.astro";
-import { admins, buildProjectMeta } from "../../lib/gsoc.ts";
+import {
+  admins,
+  buildProjectMeta,
+  formatProfile,
+  uniqueProfiles,
+} from "../../lib/gsoc.ts";
 
 // One season page per year in gsoc-admins.json; projects come from
 // src/content/projects/<year>/.
@@ -25,8 +30,8 @@ const projects = (
   .sort((a, b) => a.name.localeCompare(b.name));
 
 // Ignore case, or handles starting with a capital would all sort first.
-const mentors = Array.from(new Set(projects.flatMap((p) => p.mentors))).sort(
-  (a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }),
+const mentors = uniqueProfiles(projects.flatMap((p) => p.mentors)).sort(
+  (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }),
 );
 ---
 
@@ -63,12 +68,12 @@ const mentors = Array.from(new Set(projects.flatMap((p) => p.mentors))).sort(
         ? `We are the mentors for OpenAstronomy in GSoC ${year}.`
         : "No mentors listed yet."
     }
-    handles={mentors}
+    people={mentors}
   />
   <PeopleSection
     id="admins"
     heading={`Admins for ${year}`}
     intro="We are the admins for OpenAstronomy."
-    handles={adminHandles}
+    people={adminHandles.map(formatProfile)}
   />
 </BaseLayout>
