@@ -13,7 +13,8 @@ difficulty: low
 issues:
  - https://github.com/org/org_repo/issues/4444
  - https://github.com/org/org_repo/issues/5555
-# First person in contact; mentors may change before project starts.
+# Put the main contact first. You can propose an idea with one mentor.
+# Add others as they join. The project needs at least two mentors to run.
 # GitHub or GitLab handles
 mentors:
  - astrorobot
