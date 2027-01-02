@@ -2,6 +2,7 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import site from "../data/site.json";
+import { resolveFeedUrls } from "../lib/news.ts";
 
 const escapeXml = (value: string): string =>
   value
@@ -9,14 +10,6 @@ const escapeXml = (value: string): string =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-
-// Feed readers show a post outside this site, where a root-relative link or
-// image path (`/gsoc/`) has nothing to resolve against.
-const absoluteUrls = (html: string, base: URL | undefined) =>
-  html.replace(
-    /(href|src)="(\/[^"]*)"/g,
-    (_match, attribute, path) => `${attribute}="${new URL(path, base).href}"`,
-  );
 
 export const GET: APIRoute = async ({ site: siteUrl }) => {
   const posts = (await getCollection("posts"))
@@ -26,7 +19,7 @@ export const GET: APIRoute = async ({ site: siteUrl }) => {
     const link = new URL(`/news/${post.id}/`, siteUrl).href;
     return `    <item>
       <title>${escapeXml(post.data.title)}</title>
-      <description>${escapeXml(absoluteUrls(post.rendered?.html ?? "", siteUrl))}</description>
+      <description>${escapeXml(resolveFeedUrls(post.rendered?.html ?? "", link))}</description>
       <pubDate>${post.data.date.toUTCString()}</pubDate>
       <link>${link}</link>
       <guid isPermaLink="true">${link}</guid>
