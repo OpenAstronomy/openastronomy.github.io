@@ -75,8 +75,7 @@ h5 a:hover {
   text-decoration: none;
 }
 
-/* Spacing for prose lists only: lists with a class are interface elements
-   (member links, the blog status key) that lay themselves out. */
+/* Lists with a class, such as member links, handle their own spacing. */
 .page-content :is(ul, ol):not([class]) > li + li {
   margin-top: 4px;
 }
@@ -119,10 +118,6 @@ blockquote {
   justify-content: center;
   gap: 32px;
   padding: 0 32px;
-}
-
-.site-header .site-title {
-  display: block;
 }
 
 .site-header .logo {
@@ -169,7 +164,6 @@ blockquote {
 
 .site-header .site-title:hover,
 .site-header .trigger a:hover {
-  text-decoration: none;
   color: var(--color-nav-hover);
 }
 
@@ -215,7 +209,6 @@ blockquote {
 
 .page-content img.large-logo {
   width: min(52%, 480px);
-  height: auto;
   display: block;
   margin: 20px auto 30px;
 }
@@ -232,7 +225,6 @@ blockquote {
 
 .member-logo {
   width: 120px;
-  height: auto;
   display: block;
 }
 
@@ -291,18 +283,8 @@ blockquote {
 }
 
 .site-footer .container a:hover {
-  text-decoration: none;
   transition: color 0.5s ease;
   color: #808080;
-}
-
-.site-footer .container svg.icon {
-  width: 16px;
-  height: 16px;
-}
-
-.site-footer .tagline {
-  color: var(--color-light);
 }
 
 @media (max-width: 900px) {
@@ -339,10 +321,6 @@ blockquote {
     background: var(--color-dark);
     border-radius: 8px;
     z-index: 1;
-  }
-
-  .site-header .trigger a {
-    display: block;
   }
 
   .site-header .site-nav.is-open .trigger {

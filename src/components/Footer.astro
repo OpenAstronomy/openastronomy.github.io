@@ -11,7 +11,7 @@ import site from "../data/site.json";
     </p>
     {site.social_links.map((link) => (
       <a href={link.href} aria-label={link.label} rel={link.rel}>
-        <Icon name={link.icon} fill="#f9f9f9" />
+        <Icon name={link.icon} />
       </a>
     ))}
   </div>
