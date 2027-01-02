@@ -1,0 +1,26 @@
+{% if include.variant == "cards" %}
+<nav class="newcomer-steps newcomer-steps--cards" aria-label="Newcomer steps">
+  <ol class="newcomer-steps__list">
+    {% for step in site.data.newcomer_steps %}
+    <li class="newcomer-step-card">
+      <a class="newcomer-step-card__link" href="{{ step.url | prepend: site.baseurl }}">
+        <h3 class="newcomer-step-card__title">{{ step.number }}. {{ step.title }}</h3>
+        <p class="newcomer-step-card__description">{{ step.description }}</p>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</nav>
+{% else %}
+<nav class="newcomer-steps newcomer-steps--track" aria-label="Newcomer steps">
+  <ol class="newcomer-steps__list">
+    {% for step in site.data.newcomer_steps %}
+    <li class="newcomer-steps__item">
+      <a class="newcomer-steps__link{% if step.id == include.current %} newcomer-steps__link--current{% endif %}" href="{{ step.url | prepend: site.baseurl }}" aria-label="Step {{ step.number }}: {{ step.title }}"{% if step.id == include.current %} aria-current="step"{% endif %}>
+        <span class="newcomer-steps__label">{{ step.number }}. {{ step.title }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</nav>
+{% endif %}

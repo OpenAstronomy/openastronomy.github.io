@@ -20,7 +20,7 @@
 
       <div class="trigger">
         {% for page in site.pages %}
-          {% if page.title and page.layout == 'page' %}
+          {% if page.title and page.layout == 'page' and page.nav_exclude != true %}
           <a class="page-link" href="{{ page.url | prepend: site.baseurl }}">{{ page.title }}</a>
           {% endif %}
         {% endfor %}
